@@ -66,7 +66,8 @@ namespace QLBH.GUI
             // 
             // lblTieuDe
             // 
-            lblTieuDe.Font = new Font("Segoe UI", 17F, FontStyle.Bold);
+            lblTieuDe.Font = new Font("SF Pro Display Medium", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTieuDe.ForeColor = Color.FromArgb(31, 41, 55);
             lblTieuDe.Location = new Point(147, 9);
             lblTieuDe.Margin = new Padding(4, 0, 4, 0);
             lblTieuDe.Name = "lblTieuDe";
@@ -173,12 +174,16 @@ namespace QLBH.GUI
             // 
             // btnLoad
             // 
+            btnLoad.BackColor = Color.FromArgb(31, 41, 55);
+            btnLoad.ForeColor = Color.GhostWhite;
+            btnLoad.ImageAlign = ContentAlignment.MiddleRight;
             btnLoad.Location = new Point(863, 125);
             btnLoad.Margin = new Padding(4);
             btnLoad.Name = "btnLoad";
             btnLoad.Size = new Size(91, 43);
             btnLoad.TabIndex = 15;
             btnLoad.Text = "Tải lại";
+            btnLoad.UseVisualStyleBackColor = false;
             btnLoad.Click += btnLoad_Click;
             // 
             // txtDiaChi
@@ -202,7 +207,7 @@ namespace QLBH.GUI
             // rdoNam
             // 
             rdoNam.AutoSize = true;
-            rdoNam.Location = new Point(817, 79);
+            rdoNam.Location = new Point(829, 79);
             rdoNam.Margin = new Padding(4);
             rdoNam.Name = "rdoNam";
             rdoNam.Size = new Size(65, 23);
@@ -221,42 +226,54 @@ namespace QLBH.GUI
             // 
             // btnInsert
             // 
-            btnInsert.Location = new Point(477, 125);
+            btnInsert.BackColor = Color.FromArgb(31, 41, 55);
+            btnInsert.ForeColor = SystemColors.ButtonHighlight;
+            btnInsert.Location = new Point(401, 125);
             btnInsert.Margin = new Padding(4);
             btnInsert.Name = "btnInsert";
-            btnInsert.Size = new Size(91, 43);
+            btnInsert.Size = new Size(115, 43);
             btnInsert.TabIndex = 11;
             btnInsert.Text = "Thêm";
+            btnInsert.UseVisualStyleBackColor = false;
             btnInsert.Click += btnInsert_Click;
             // 
             // btnUpdate
             // 
-            btnUpdate.Location = new Point(576, 125);
+            btnUpdate.BackColor = Color.FromArgb(31, 41, 55);
+            btnUpdate.ForeColor = SystemColors.ButtonHighlight;
+            btnUpdate.Location = new Point(517, 125);
             btnUpdate.Margin = new Padding(4);
             btnUpdate.Name = "btnUpdate";
-            btnUpdate.Size = new Size(89, 43);
+            btnUpdate.Size = new Size(119, 43);
             btnUpdate.TabIndex = 12;
             btnUpdate.Text = "Sửa";
+            btnUpdate.UseVisualStyleBackColor = false;
             btnUpdate.Click += btnUpdate_Click;
             // 
             // btnDelete
             // 
-            btnDelete.Location = new Point(676, 125);
+            btnDelete.BackColor = Color.FromArgb(31, 41, 55);
+            btnDelete.ForeColor = SystemColors.ButtonHighlight;
+            btnDelete.Location = new Point(637, 125);
             btnDelete.Margin = new Padding(4);
             btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(78, 43);
+            btnDelete.Size = new Size(104, 43);
             btnDelete.TabIndex = 13;
             btnDelete.Text = "Xóa";
+            btnDelete.UseVisualStyleBackColor = false;
             btnDelete.Click += btnDelete_Click;
             // 
             // btnReset
             // 
-            btnReset.Location = new Point(762, 125);
+            btnReset.BackColor = Color.FromArgb(31, 41, 55);
+            btnReset.ForeColor = SystemColors.ButtonHighlight;
+            btnReset.Location = new Point(741, 125);
             btnReset.Margin = new Padding(4);
             btnReset.Name = "btnReset";
-            btnReset.Size = new Size(93, 43);
+            btnReset.Size = new Size(120, 43);
             btnReset.TabIndex = 14;
             btnReset.Text = "Làm mới";
+            btnReset.UseVisualStyleBackColor = false;
             btnReset.Click += btnReset_Click;
             // 
             // lblTimKiem

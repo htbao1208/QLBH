@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             cboMaLoaiSP = new ComboBox();
             lbMaLoai = new Label();
             lbMaSP = new Label();
@@ -39,6 +40,7 @@
             lbDonGia = new Label();
             nudDonGia = new NumericUpDown();
             groupBox1 = new GroupBox();
+            btnLSNhapXuat = new Button();
             btnLoad = new Button();
             btnSearch = new Button();
             txtTimKiem = new TextBox();
@@ -47,6 +49,7 @@
             btnInsert = new Button();
             btnReset = new Button();
             dgvSanPham = new DataGridView();
+            colSoLuongTon = new DataGridViewTextBoxColumn();
             label1 = new Label();
             ((System.ComponentModel.ISupportInitialize)nudDonGia).BeginInit();
             groupBox1.SuspendLayout();
@@ -56,7 +59,7 @@
             // cboMaLoaiSP
             // 
             cboMaLoaiSP.FormattingEnabled = true;
-            cboMaLoaiSP.Location = new Point(693, 69);
+            cboMaLoaiSP.Location = new Point(693, 73);
             cboMaLoaiSP.Name = "cboMaLoaiSP";
             cboMaLoaiSP.Size = new Size(269, 27);
             cboMaLoaiSP.TabIndex = 0;
@@ -131,13 +134,14 @@
             // 
             // nudDonGia
             // 
-            nudDonGia.Location = new Point(349, 71);
+            nudDonGia.Location = new Point(349, 73);
             nudDonGia.Name = "nudDonGia";
             nudDonGia.Size = new Size(244, 27);
             nudDonGia.TabIndex = 9;
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(btnLSNhapXuat);
             groupBox1.Controls.Add(btnLoad);
             groupBox1.Controls.Add(btnSearch);
             groupBox1.Controls.Add(txtTimKiem);
@@ -163,19 +167,32 @@
             groupBox1.Text = "Group Sản phẩm";
             groupBox1.Enter += groupBox1_Enter;
             // 
+            // btnLSNhapXuat
+            // 
+            btnLSNhapXuat.BackColor = Color.FromArgb(31, 41, 55);
+            btnLSNhapXuat.ForeColor = Color.White;
+            btnLSNhapXuat.Location = new Point(714, 112);
+            btnLSNhapXuat.Name = "btnLSNhapXuat";
+            btnLSNhapXuat.Size = new Size(248, 35);
+            btnLSNhapXuat.TabIndex = 16;
+            btnLSNhapXuat.Text = "Lịch sử nhập/xuất";
+            btnLSNhapXuat.UseVisualStyleBackColor = false;
+            // 
             // btnLoad
             // 
-            btnLoad.Location = new Point(419, 120);
+            btnLoad.BackColor = Color.FromArgb(31, 41, 55);
+            btnLoad.ForeColor = Color.White;
+            btnLoad.Location = new Point(592, 112);
             btnLoad.Name = "btnLoad";
-            btnLoad.Size = new Size(78, 27);
+            btnLoad.Size = new Size(116, 35);
             btnLoad.TabIndex = 15;
             btnLoad.Text = "Load";
-            btnLoad.UseVisualStyleBackColor = true;
+            btnLoad.UseVisualStyleBackColor = false;
             btnLoad.Click += btnLoad_Click;
             // 
             // btnSearch
             // 
-            btnSearch.Location = new Point(856, 162);
+            btnSearch.Location = new Point(856, 163);
             btnSearch.Name = "btnSearch";
             btnSearch.Size = new Size(106, 27);
             btnSearch.TabIndex = 14;
@@ -192,61 +209,88 @@
             // 
             // btnDelete
             // 
-            btnDelete.Location = new Point(335, 120);
+            btnDelete.BackColor = Color.FromArgb(31, 41, 55);
+            btnDelete.ForeColor = Color.White;
+            btnDelete.Location = new Point(463, 112);
             btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(78, 27);
+            btnDelete.Size = new Size(123, 35);
             btnDelete.TabIndex = 12;
             btnDelete.Text = "Delete";
-            btnDelete.UseVisualStyleBackColor = true;
+            btnDelete.UseVisualStyleBackColor = false;
+            btnDelete.Click += btnDelete_Click_1;
             // 
             // btnUpdate
             // 
-            btnUpdate.Location = new Point(251, 120);
+            btnUpdate.BackColor = Color.FromArgb(31, 41, 55);
+            btnUpdate.ForeColor = Color.White;
+            btnUpdate.Location = new Point(349, 112);
             btnUpdate.Name = "btnUpdate";
-            btnUpdate.Size = new Size(78, 27);
+            btnUpdate.Size = new Size(108, 35);
             btnUpdate.TabIndex = 11;
             btnUpdate.Text = "Update";
-            btnUpdate.UseVisualStyleBackColor = true;
+            btnUpdate.UseVisualStyleBackColor = false;
             // 
             // btnInsert
             // 
-            btnInsert.Location = new Point(171, 120);
+            btnInsert.BackColor = Color.FromArgb(31, 41, 55);
+            btnInsert.ForeColor = Color.White;
+            btnInsert.Location = new Point(226, 112);
             btnInsert.Name = "btnInsert";
-            btnInsert.Size = new Size(78, 27);
+            btnInsert.Size = new Size(117, 35);
             btnInsert.TabIndex = 10;
             btnInsert.Text = "Insert";
-            btnInsert.UseVisualStyleBackColor = true;
+            btnInsert.UseVisualStyleBackColor = false;
             btnInsert.Click += btnInsert_Click;
             // 
             // btnReset
             // 
-            btnReset.Location = new Point(87, 120);
+            btnReset.AutoSize = true;
+            btnReset.BackColor = Color.FromArgb(31, 41, 55);
+            btnReset.ForeColor = Color.White;
+            btnReset.Location = new Point(87, 112);
             btnReset.Name = "btnReset";
-            btnReset.Size = new Size(78, 27);
+            btnReset.Size = new Size(133, 35);
             btnReset.TabIndex = 6;
             btnReset.Text = "Reset";
-            btnReset.UseVisualStyleBackColor = true;
+            btnReset.UseVisualStyleBackColor = false;
             btnReset.Click += btnReset_Click;
             // 
             // dgvSanPham
             // 
             dgvSanPham.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvSanPham.Columns.AddRange(new DataGridViewColumn[] { colSoLuongTon });
             dgvSanPham.Location = new Point(12, 279);
             dgvSanPham.Name = "dgvSanPham";
             dgvSanPham.RowHeadersWidth = 51;
             dgvSanPham.Size = new Size(968, 338);
             dgvSanPham.TabIndex = 11;
             dgvSanPham.CellClick += dgvSanPham_CellClick_1;
+            dgvSanPham.CellContentClick += dgvSanPham_CellContentClick;
+            dgvSanPham.DataBindingComplete += dgvSanPham_DataBindingComplete;
+            // 
+            // colSoLuongTon
+            // 
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle1.NullValue = "—";
+            colSoLuongTon.DefaultCellStyle = dataGridViewCellStyle1;
+            colSoLuongTon.HeaderText = "Số lượng tồn";
+            colSoLuongTon.MinimumWidth = 110;
+            colSoLuongTon.Name = "colSoLuongTon";
+            colSoLuongTon.ReadOnly = true;
+            colSoLuongTon.SortMode = DataGridViewColumnSortMode.NotSortable;
+            colSoLuongTon.Width = 125;
             // 
             // label1
             // 
             label1.AutoSize = true;
             label1.Font = new Font("SF Pro Text Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(335, 20);
+            label1.ForeColor = Color.FromArgb(31, 41, 55);
+            label1.Location = new Point(351, 21);
             label1.Name = "label1";
             label1.Size = new Size(297, 33);
             label1.TabIndex = 12;
             label1.Text = "QUẢN LÝ SẢN PHẨM";
+            label1.Click += label1_Click;
             // 
             // frmSanPham
             // 
@@ -294,7 +338,9 @@
         private Button btnUpdate;
         private Button btnInsert;
         private DataGridView dgvSanPham;
+        private DataGridViewTextBoxColumn colSoLuongTon;
         private Button btnLoad;
         private Label label1;
+        private Button btnLSNhapXuat;
     }
 }

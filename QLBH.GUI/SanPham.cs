@@ -26,17 +26,17 @@ namespace QLBH.GUI
                 cboMaLoaiSP.ValueMember = "MaLoai";
 
                 cboMaLoaiSP.SelectedIndex = -1;
-                
+
                 nudDonGia.Minimum = 0;
                 nudDonGia.Maximum = 1_000_000_000;
                 nudDonGia.ThousandsSeparator = true;
                 nudDonGia.Value = 0;
 
-                
+
                 LoadDanhSachSanPham();
-               /* LamTrongForm();*/
+                /* LamTrongForm();*/
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 MessageBox.Show("Không thể tải dữ liệu khi mở Form: " + ex.Message);
             }
@@ -133,6 +133,10 @@ namespace QLBH.GUI
                 {
                     dgvSanPham.Columns["MaLoai"].HeaderText = "Mã loại";
                 }
+                if (dgvSanPham.Columns.Contains("SoLuongTon"))
+                {
+                    dgvSanPham.Columns["SoLuongTon"].HeaderText = "Số lượng tồn";
+                }
                 dgvSanPham.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
 
             }
@@ -140,6 +144,11 @@ namespace QLBH.GUI
             {
                 MessageBox.Show("Lỗi: " + ex.Message);
             }
+        }
+
+        private void dgvSanPham_DataBindingComplete(object? sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            colSoLuongTon.DisplayIndex = dgvSanPham.Columns.Count - 1;
         }
 
         private void btnLoad_Click(object sender, EventArgs e)
@@ -163,13 +172,13 @@ namespace QLBH.GUI
                 return;
             }
             DataGridViewRow row = dgvSanPham.Rows[e.RowIndex];
-            
+
             txtMaSP.Text = row.Cells["MaSP"].Value?.ToString() ?? string.Empty;
             txtTenSP.Text = row.Cells["TenSP"].Value?.ToString() ?? string.Empty;
             txtDVTinh.Text = row.Cells["DVTinh"].Value?.ToString() ?? string.Empty;
             if (int.TryParse(row.Cells["DonGia"].Value?.ToString(), out int donGia))
             {
-                nudDonGia.Value = Math.Min(Math.Max(donGia,Convert.ToInt32(nudDonGia.Minimum)), Convert.ToInt32(nudDonGia.Maximum));
+                nudDonGia.Value = Math.Min(Math.Max(donGia, Convert.ToInt32(nudDonGia.Minimum)), Convert.ToInt32(nudDonGia.Maximum));
             }
             string maLoai = row.Cells["MaLoai"].Value?.ToString() ?? string.Empty;
             cboMaLoaiSP.SelectedValue = maLoai;
@@ -281,7 +290,7 @@ namespace QLBH.GUI
             txtTenSP.Clear();
             txtDVTinh.Clear();
             txtTimKiem.Clear();
-            
+
             nudDonGia.Value = nudDonGia.Minimum;
             cboMaLoaiSP.SelectedIndex = -1;
             txtMaSP.ReadOnly = false;
@@ -307,6 +316,21 @@ namespace QLBH.GUI
             {
                 MessageBox.Show("Lỗi: " + ex.Message);
             }
+        }
+
+        private void dgvSanPham_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void btnDelete_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

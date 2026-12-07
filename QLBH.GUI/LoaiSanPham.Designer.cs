@@ -52,6 +52,7 @@ namespace QLBH.GUI
             // 
             label1.AutoSize = true;
             label1.Font = new Font("SF Pro Text Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.ForeColor = Color.FromArgb(31, 41, 55);
             label1.Location = new Point(306, 19);
             label1.Name = "label1";
             label1.Size = new Size(368, 33);
@@ -116,48 +117,58 @@ namespace QLBH.GUI
             // 
             // btnLoad
             // 
+            btnLoad.BackColor = Color.FromArgb(31, 41, 55);
+            btnLoad.ForeColor = SystemColors.ButtonHighlight;
             btnLoad.Location = new Point(582, 68);
             btnLoad.Name = "btnLoad";
             btnLoad.Size = new Size(137, 39);
             btnLoad.TabIndex = 8;
             btnLoad.Text = "Load";
-            btnLoad.UseVisualStyleBackColor = true;
+            btnLoad.UseVisualStyleBackColor = false;
             // 
             // btnDelete
             // 
+            btnDelete.BackColor = Color.FromArgb(31, 41, 55);
+            btnDelete.ForeColor = SystemColors.ButtonHighlight;
             btnDelete.Location = new Point(457, 68);
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(119, 39);
             btnDelete.TabIndex = 7;
             btnDelete.Text = "Delete";
-            btnDelete.UseVisualStyleBackColor = true;
+            btnDelete.UseVisualStyleBackColor = false;
             // 
             // btnUpdate
             // 
+            btnUpdate.BackColor = Color.FromArgb(31, 41, 55);
+            btnUpdate.ForeColor = SystemColors.ButtonHighlight;
             btnUpdate.Location = new Point(331, 68);
             btnUpdate.Name = "btnUpdate";
             btnUpdate.Size = new Size(120, 39);
             btnUpdate.TabIndex = 6;
             btnUpdate.Text = "Update";
-            btnUpdate.UseVisualStyleBackColor = true;
+            btnUpdate.UseVisualStyleBackColor = false;
             // 
             // btnInsert
             // 
+            btnInsert.BackColor = Color.FromArgb(31, 41, 55);
+            btnInsert.ForeColor = SystemColors.ButtonHighlight;
             btnInsert.Location = new Point(221, 68);
             btnInsert.Name = "btnInsert";
             btnInsert.Size = new Size(104, 39);
             btnInsert.TabIndex = 5;
             btnInsert.Text = "Insert";
-            btnInsert.UseVisualStyleBackColor = true;
+            btnInsert.UseVisualStyleBackColor = false;
             // 
             // btnReset
             // 
+            btnReset.BackColor = Color.FromArgb(31, 41, 55);
+            btnReset.ForeColor = SystemColors.ButtonHighlight;
             btnReset.Location = new Point(100, 68);
             btnReset.Name = "btnReset";
             btnReset.Size = new Size(115, 39);
             btnReset.TabIndex = 4;
             btnReset.Text = "Reset";
-            btnReset.UseVisualStyleBackColor = true;
+            btnReset.UseVisualStyleBackColor = false;
             // 
             // txtTenLoai
             // 

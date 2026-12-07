@@ -41,10 +41,11 @@
             // lbTaikhoan
             // 
             lbTaikhoan.AutoSize = true;
-            lbTaikhoan.Location = new Point(35, 78);
+            lbTaikhoan.Font = new Font("SF Pro Text", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lbTaikhoan.Location = new Point(27, 86);
             lbTaikhoan.Margin = new Padding(4, 0, 4, 0);
             lbTaikhoan.Name = "lbTaikhoan";
-            lbTaikhoan.Size = new Size(81, 19);
+            lbTaikhoan.Size = new Size(92, 21);
             lbTaikhoan.TabIndex = 0;
             lbTaikhoan.Text = "Tài khoản";
             lbTaikhoan.Click += label1_Click;
@@ -52,48 +53,56 @@
             // lbMatkhau
             // 
             lbMatkhau.AutoSize = true;
-            lbMatkhau.Location = new Point(35, 126);
+            lbMatkhau.Font = new Font("SF Pro Text", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lbMatkhau.Location = new Point(26, 134);
             lbMatkhau.Margin = new Padding(4, 0, 4, 0);
             lbMatkhau.Name = "lbMatkhau";
-            lbMatkhau.Size = new Size(79, 19);
+            lbMatkhau.Size = new Size(90, 21);
             lbMatkhau.TabIndex = 1;
             lbMatkhau.Text = "Mật khẩu";
             lbMatkhau.Click += lbMatkhau_Click;
             // 
             // txtTaikhoan
             // 
-            txtTaikhoan.Location = new Point(124, 70);
+            txtTaikhoan.Font = new Font("SF Pro Text", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtTaikhoan.Location = new Point(127, 79);
             txtTaikhoan.Margin = new Padding(4, 3, 4, 3);
             txtTaikhoan.Name = "txtTaikhoan";
-            txtTaikhoan.Size = new Size(256, 27);
+            txtTaikhoan.Size = new Size(420, 29);
             txtTaikhoan.TabIndex = 2;
             // 
             // txtMatkhau
             // 
-            txtMatkhau.Location = new Point(122, 118);
+            txtMatkhau.Font = new Font("SF Pro Text", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtMatkhau.Location = new Point(126, 130);
             txtMatkhau.Margin = new Padding(4, 3, 4, 3);
             txtMatkhau.Name = "txtMatkhau";
             txtMatkhau.PasswordChar = '*';
-            txtMatkhau.Size = new Size(258, 27);
+            txtMatkhau.Size = new Size(420, 29);
             txtMatkhau.TabIndex = 3;
+            txtMatkhau.TextChanged += txtMatkhau_TextChanged;
             // 
             // btnDangnhap
             // 
-            btnDangnhap.Location = new Point(35, 207);
+            btnDangnhap.BackColor = Color.FromArgb(31, 41, 55);
+            btnDangnhap.Font = new Font("SF Pro Text", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnDangnhap.ForeColor = SystemColors.ButtonHighlight;
+            btnDangnhap.Location = new Point(27, 226);
             btnDangnhap.Margin = new Padding(4, 3, 4, 3);
             btnDangnhap.Name = "btnDangnhap";
-            btnDangnhap.Size = new Size(178, 40);
+            btnDangnhap.Size = new Size(252, 50);
             btnDangnhap.TabIndex = 4;
             btnDangnhap.Text = "Đăng nhập";
-            btnDangnhap.UseVisualStyleBackColor = true;
+            btnDangnhap.UseVisualStyleBackColor = false;
             btnDangnhap.Click += btnDangnhap_Click;
             // 
             // btnThoat
             // 
-            btnThoat.Location = new Point(213, 207);
+            btnThoat.Font = new Font("SF Pro Text", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnThoat.Location = new Point(283, 226);
             btnThoat.Margin = new Padding(4, 3, 4, 3);
             btnThoat.Name = "btnThoat";
-            btnThoat.Size = new Size(167, 40);
+            btnThoat.Size = new Size(264, 47);
             btnThoat.TabIndex = 5;
             btnThoat.Text = "Thoát";
             btnThoat.UseVisualStyleBackColor = true;
@@ -101,10 +110,11 @@
             // ckbHienThiMatKhau
             // 
             ckbHienThiMatKhau.AutoSize = true;
-            ckbHienThiMatKhau.Location = new Point(35, 168);
+            ckbHienThiMatKhau.Font = new Font("SF Pro Text", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            ckbHienThiMatKhau.Location = new Point(125, 175);
             ckbHienThiMatKhau.Margin = new Padding(4, 3, 4, 3);
             ckbHienThiMatKhau.Name = "ckbHienThiMatKhau";
-            ckbHienThiMatKhau.Size = new Size(170, 23);
+            ckbHienThiMatKhau.Size = new Size(188, 25);
             ckbHienThiMatKhau.TabIndex = 6;
             ckbHienThiMatKhau.Text = "Hiển Thị Mật Khẩu";
             ckbHienThiMatKhau.UseVisualStyleBackColor = true;
@@ -113,19 +123,20 @@
             // lblTitlleMain
             // 
             lblTitlleMain.AutoSize = true;
-            lblTitlleMain.Font = new Font("SF Pro Display Medium", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTitlleMain.Location = new Point(35, 21);
+            lblTitlleMain.Font = new Font("SF Pro Display", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTitlleMain.ForeColor = Color.FromArgb(31, 41, 55);
+            lblTitlleMain.Location = new Point(196, 23);
             lblTitlleMain.Name = "lblTitlleMain";
-            lblTitlleMain.Size = new Size(355, 33);
+            lblTitlleMain.Size = new Size(189, 36);
             lblTitlleMain.TabIndex = 7;
-            lblTitlleMain.Text = "TOYSTORE MANAGEMENT";
+            lblTitlleMain.Text = "ĐĂNG NHẬP";
             lblTitlleMain.Click += lblTitlleMain_Click;
             // 
             // frmDangNhap
             // 
             AutoScaleDimensions = new SizeF(10F, 19F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(418, 294);
+            ClientSize = new Size(573, 294);
             Controls.Add(lblTitlleMain);
             Controls.Add(ckbHienThiMatKhau);
             Controls.Add(btnThoat);

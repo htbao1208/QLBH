@@ -63,5 +63,10 @@ namespace QLBH.GUI
         {
 
         }
+
+        private void txtMatkhau_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
