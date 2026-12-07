@@ -56,17 +56,17 @@
             pnlHeader.Location = new Point(1, 2);
             pnlHeader.Margin = new Padding(2, 3, 2, 3);
             pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(817, 61);
+            pnlHeader.Size = new Size(1193, 58);
             pnlHeader.TabIndex = 0;
             // 
             // lblNguoiDung
             // 
             lblNguoiDung.AutoSize = true;
             lblNguoiDung.ForeColor = Color.Black;
-            lblNguoiDung.Location = new Point(710, 22);
+            lblNguoiDung.Location = new Point(1064, 23);
             lblNguoiDung.Margin = new Padding(2, 0, 2, 0);
             lblNguoiDung.Name = "lblNguoiDung";
-            lblNguoiDung.Size = new Size(97, 20);
+            lblNguoiDung.Size = new Size(116, 19);
             lblNguoiDung.TabIndex = 4;
             lblNguoiDung.Text = "Xin chào: ----";
             // 
@@ -76,7 +76,7 @@
             lblTenCuaHang.Font = new Font("Microsoft Sans Serif", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTenCuaHang.ForeColor = Color.FromArgb(31, 41, 55);
             lblTenCuaHang.ImageAlign = ContentAlignment.MiddleLeft;
-            lblTenCuaHang.Location = new Point(9, 15);
+            lblTenCuaHang.Location = new Point(11, 14);
             lblTenCuaHang.Margin = new Padding(2, 0, 2, 0);
             lblTenCuaHang.Name = "lblTenCuaHang";
             lblTenCuaHang.Size = new Size(377, 29);
@@ -93,10 +93,10 @@
             pnlMenu.Controls.Add(btnLoaiSanPham);
             pnlMenu.Controls.Add(btnSanPham);
             pnlMenu.Controls.Add(button1);
-            pnlMenu.Location = new Point(1, 64);
+            pnlMenu.Location = new Point(1, 61);
             pnlMenu.Margin = new Padding(2, 3, 2, 3);
             pnlMenu.Name = "pnlMenu";
-            pnlMenu.Size = new Size(150, 669);
+            pnlMenu.Size = new Size(188, 636);
             pnlMenu.TabIndex = 1;
             // 
             // btnDangXuat
@@ -104,10 +104,10 @@
             btnDangXuat.BackColor = Color.Firebrick;
             btnDangXuat.FlatStyle = FlatStyle.Popup;
             btnDangXuat.ForeColor = SystemColors.ButtonHighlight;
-            btnDangXuat.Location = new Point(-2, 626);
+            btnDangXuat.Location = new Point(-2, 595);
             btnDangXuat.Margin = new Padding(2, 3, 2, 3);
             btnDangXuat.Name = "btnDangXuat";
-            btnDangXuat.Size = new Size(153, 40);
+            btnDangXuat.Size = new Size(191, 38);
             btnDangXuat.TabIndex = 5;
             btnDangXuat.Text = "Đăng xuất";
             btnDangXuat.UseVisualStyleBackColor = false;
@@ -120,10 +120,10 @@
             btnHoaDon.ForeColor = Color.White;
             btnHoaDon.Image = (Image)resources.GetObject("btnHoaDon.Image");
             btnHoaDon.ImageAlign = ContentAlignment.MiddleLeft;
-            btnHoaDon.Location = new Point(1, 242);
+            btnHoaDon.Location = new Point(1, 230);
             btnHoaDon.Margin = new Padding(2, 3, 2, 3);
             btnHoaDon.Name = "btnHoaDon";
-            btnHoaDon.Size = new Size(150, 64);
+            btnHoaDon.Size = new Size(188, 61);
             btnHoaDon.TabIndex = 4;
             btnHoaDon.Text = "Hóa Đơn";
             btnHoaDon.TextAlign = ContentAlignment.MiddleLeft;
@@ -138,10 +138,10 @@
             btnKhachHang.ForeColor = Color.White;
             btnKhachHang.Image = (Image)resources.GetObject("btnKhachHang.Image");
             btnKhachHang.ImageAlign = ContentAlignment.MiddleLeft;
-            btnKhachHang.Location = new Point(-2, 181);
+            btnKhachHang.Location = new Point(-2, 172);
             btnKhachHang.Margin = new Padding(2, 3, 2, 3);
             btnKhachHang.Name = "btnKhachHang";
-            btnKhachHang.Size = new Size(153, 64);
+            btnKhachHang.Size = new Size(191, 61);
             btnKhachHang.TabIndex = 3;
             btnKhachHang.Text = "Khách Hàng";
             btnKhachHang.TextAlign = ContentAlignment.MiddleLeft;
@@ -156,10 +156,10 @@
             btnLoaiSanPham.ForeColor = Color.White;
             btnLoaiSanPham.Image = (Image)resources.GetObject("btnLoaiSanPham.Image");
             btnLoaiSanPham.ImageAlign = ContentAlignment.MiddleLeft;
-            btnLoaiSanPham.Location = new Point(0, 121);
+            btnLoaiSanPham.Location = new Point(0, 115);
             btnLoaiSanPham.Margin = new Padding(2, 3, 2, 3);
             btnLoaiSanPham.Name = "btnLoaiSanPham";
-            btnLoaiSanPham.Size = new Size(150, 64);
+            btnLoaiSanPham.Size = new Size(188, 61);
             btnLoaiSanPham.TabIndex = 2;
             btnLoaiSanPham.Text = "Loại Sản Phẩm";
             btnLoaiSanPham.TextAlign = ContentAlignment.MiddleLeft;
@@ -174,10 +174,10 @@
             btnSanPham.ForeColor = SystemColors.ControlLightLight;
             btnSanPham.Image = (Image)resources.GetObject("btnSanPham.Image");
             btnSanPham.ImageAlign = ContentAlignment.MiddleLeft;
-            btnSanPham.Location = new Point(0, 60);
+            btnSanPham.Location = new Point(0, 57);
             btnSanPham.Margin = new Padding(2, 3, 2, 3);
             btnSanPham.Name = "btnSanPham";
-            btnSanPham.Size = new Size(150, 64);
+            btnSanPham.Size = new Size(188, 61);
             btnSanPham.TabIndex = 1;
             btnSanPham.Text = "Sản Phẩm";
             btnSanPham.TextAlign = ContentAlignment.MiddleLeft;
@@ -196,7 +196,7 @@
             button1.Location = new Point(0, 0);
             button1.Margin = new Padding(2, 3, 2, 3);
             button1.Name = "button1";
-            button1.Size = new Size(150, 62);
+            button1.Size = new Size(188, 59);
             button1.TabIndex = 0;
             button1.Text = "Tổng quan";
             button1.TextAlign = ContentAlignment.MiddleLeft;
@@ -210,28 +210,29 @@
             pnlContent.BackColor = Color.FromArgb(243, 244, 246);
             pnlContent.Controls.Add(pictureBox1);
             pnlContent.ForeColor = SystemColors.ControlText;
-            pnlContent.Location = new Point(156, 64);
+            pnlContent.Location = new Point(195, 61);
             pnlContent.Margin = new Padding(2, 3, 2, 3);
             pnlContent.Name = "pnlContent";
-            pnlContent.Size = new Size(662, 669);
+            pnlContent.Size = new Size(999, 636);
             pnlContent.TabIndex = 2;
             pnlContent.Paint += pnlContent_Paint;
             // 
             // pictureBox1
             // 
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(-38, -15);
+            pictureBox1.Location = new Point(-36, 22);
+            pictureBox1.Margin = new Padding(4, 3, 4, 3);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(900, 687);
+            pictureBox1.Size = new Size(1020, 567);
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 0;
             pictureBox1.TabStop = false;
             // 
             // frmMain
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(10F, 19F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(819, 731);
+            ClientSize = new Size(1192, 694);
             Controls.Add(pnlContent);
             Controls.Add(pnlMenu);
             Controls.Add(pnlHeader);

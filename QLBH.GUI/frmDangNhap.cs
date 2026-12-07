@@ -53,5 +53,15 @@ namespace QLBH.GUI
                 txtMatkhau.PasswordChar = '*';
             }
         }
+
+        private void lbMatkhau_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblTitlleMain_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

@@ -56,15 +56,15 @@
             // cboMaLoaiSP
             // 
             cboMaLoaiSP.FormattingEnabled = true;
-            cboMaLoaiSP.Location = new Point(611, 70);
+            cboMaLoaiSP.Location = new Point(693, 69);
             cboMaLoaiSP.Name = "cboMaLoaiSP";
-            cboMaLoaiSP.Size = new Size(154, 27);
+            cboMaLoaiSP.Size = new Size(269, 27);
             cboMaLoaiSP.TabIndex = 0;
             // 
             // lbMaLoai
             // 
             lbMaLoai.AutoSize = true;
-            lbMaLoai.Location = new Point(537, 78);
+            lbMaLoai.Location = new Point(619, 77);
             lbMaLoai.Name = "lbMaLoai";
             lbMaLoai.Size = new Size(68, 19);
             lbMaLoai.TabIndex = 1;
@@ -82,7 +82,7 @@
             // lbTenSP
             // 
             lbTenSP.AutoSize = true;
-            lbTenSP.Location = new Point(312, 31);
+            lbTenSP.Location = new Point(368, 34);
             lbTenSP.Name = "lbTenSP";
             lbTenSP.Size = new Size(61, 19);
             lbTenSP.TabIndex = 3;
@@ -93,15 +93,15 @@
             // 
             txtMaSP.Location = new Point(87, 26);
             txtMaSP.Name = "txtMaSP";
-            txtMaSP.Size = new Size(198, 27);
+            txtMaSP.Size = new Size(256, 27);
             txtMaSP.TabIndex = 4;
             txtMaSP.TextChanged += txtMaSP_TextChanged;
             // 
             // txtTenSP
             // 
-            txtTenSP.Location = new Point(379, 26);
+            txtTenSP.Location = new Point(435, 28);
             txtTenSP.Name = "txtTenSP";
-            txtTenSP.Size = new Size(386, 27);
+            txtTenSP.Size = new Size(527, 27);
             txtTenSP.TabIndex = 5;
             // 
             // lbDVT
@@ -117,13 +117,13 @@
             // 
             txtDVTinh.Location = new Point(87, 70);
             txtDVTinh.Name = "txtDVTinh";
-            txtDVTinh.Size = new Size(149, 27);
+            txtDVTinh.Size = new Size(173, 27);
             txtDVTinh.TabIndex = 7;
             // 
             // lbDonGia
             // 
             lbDonGia.AutoSize = true;
-            lbDonGia.Location = new Point(251, 78);
+            lbDonGia.Location = new Point(274, 77);
             lbDonGia.Name = "lbDonGia";
             lbDonGia.Size = new Size(69, 19);
             lbDonGia.TabIndex = 8;
@@ -131,9 +131,9 @@
             // 
             // nudDonGia
             // 
-            nudDonGia.Location = new Point(326, 70);
+            nudDonGia.Location = new Point(349, 71);
             nudDonGia.Name = "nudDonGia";
-            nudDonGia.Size = new Size(193, 27);
+            nudDonGia.Size = new Size(244, 27);
             nudDonGia.TabIndex = 9;
             // 
             // groupBox1
@@ -157,7 +157,7 @@
             groupBox1.Controls.Add(txtTenSP);
             groupBox1.Location = new Point(12, 67);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(776, 206);
+            groupBox1.Size = new Size(968, 206);
             groupBox1.TabIndex = 10;
             groupBox1.TabStop = false;
             groupBox1.Text = "Group Sản phẩm";
@@ -175,9 +175,9 @@
             // 
             // btnSearch
             // 
-            btnSearch.Location = new Point(693, 163);
+            btnSearch.Location = new Point(856, 162);
             btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(78, 27);
+            btnSearch.Size = new Size(106, 27);
             btnSearch.TabIndex = 14;
             btnSearch.Text = "Search";
             btnSearch.UseVisualStyleBackColor = true;
@@ -187,7 +187,7 @@
             // 
             txtTimKiem.Location = new Point(15, 163);
             txtTimKiem.Name = "txtTimKiem";
-            txtTimKiem.Size = new Size(672, 27);
+            txtTimKiem.Size = new Size(835, 27);
             txtTimKiem.TabIndex = 13;
             // 
             // btnDelete
@@ -234,7 +234,7 @@
             dgvSanPham.Location = new Point(12, 279);
             dgvSanPham.Name = "dgvSanPham";
             dgvSanPham.RowHeadersWidth = 51;
-            dgvSanPham.Size = new Size(776, 338);
+            dgvSanPham.Size = new Size(968, 338);
             dgvSanPham.TabIndex = 11;
             dgvSanPham.CellClick += dgvSanPham_CellClick_1;
             // 
@@ -242,7 +242,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("SF Pro Text Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(246, 22);
+            label1.Location = new Point(335, 20);
             label1.Name = "label1";
             label1.Size = new Size(297, 33);
             label1.TabIndex = 12;
@@ -253,7 +253,7 @@
             AutoScaleDimensions = new SizeF(10F, 19F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
-            ClientSize = new Size(800, 629);
+            ClientSize = new Size(992, 629);
             Controls.Add(label1);
             Controls.Add(dgvSanPham);
             Controls.Add(groupBox1);

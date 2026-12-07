@@ -47,19 +47,19 @@ namespace QLBH.GUI
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvLoaiSanPham).BeginInit();
             SuspendLayout();
-            //
+            // 
             // label1
-            //
+            // 
             label1.AutoSize = true;
             label1.Font = new Font("SF Pro Text Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(210, 22);
+            label1.Location = new Point(306, 19);
             label1.Name = "label1";
-            label1.Size = new Size(380, 33);
+            label1.Size = new Size(368, 33);
             label1.TabIndex = 0;
             label1.Text = "QUẢN LÝ LOẠI SẢN PHẨM";
-            //
+            // 
             // groupBox1
-            //
+            // 
             groupBox1.Controls.Add(lblThongTin);
             groupBox1.Controls.Add(btnSearch);
             groupBox1.Controls.Add(txtTimKiem);
@@ -75,145 +75,145 @@ namespace QLBH.GUI
             groupBox1.Controls.Add(lbMaLoai);
             groupBox1.Location = new Point(12, 67);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(776, 206);
+            groupBox1.Size = new Size(968, 167);
             groupBox1.TabIndex = 1;
             groupBox1.TabStop = false;
             groupBox1.Text = "Group Loại sản phẩm";
-            //
+            // 
             // lblThongTin
-            //
+            // 
             lblThongTin.AutoSize = true;
             lblThongTin.ForeColor = Color.DimGray;
             lblThongTin.Location = new Point(15, 172);
             lblThongTin.Name = "lblThongTin";
             lblThongTin.Size = new Size(0, 19);
             lblThongTin.TabIndex = 12;
-            //
+            // 
             // btnSearch
-            //
-            btnSearch.Location = new Point(689, 122);
+            // 
+            btnSearch.Location = new Point(862, 124);
             btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(78, 30);
+            btnSearch.Size = new Size(99, 30);
             btnSearch.TabIndex = 11;
             btnSearch.Text = "Search";
             btnSearch.UseVisualStyleBackColor = true;
-            //
+            // 
             // txtTimKiem
-            //
-            txtTimKiem.Location = new Point(100, 124);
+            // 
+            txtTimKiem.Location = new Point(99, 124);
             txtTimKiem.Name = "txtTimKiem";
-            txtTimKiem.Size = new Size(580, 27);
+            txtTimKiem.Size = new Size(757, 27);
             txtTimKiem.TabIndex = 10;
-            //
+            // 
             // lbTimKiem
-            //
+            // 
             lbTimKiem.AutoSize = true;
-            lbTimKiem.Location = new Point(15, 128);
+            lbTimKiem.Location = new Point(15, 124);
             lbTimKiem.Name = "lbTimKiem";
-            lbTimKiem.Size = new Size(76, 19);
+            lbTimKiem.Size = new Size(78, 19);
             lbTimKiem.TabIndex = 9;
             lbTimKiem.Text = "Tìm kiếm";
-            //
+            // 
             // btnLoad
-            //
-            btnLoad.Location = new Point(436, 72);
+            // 
+            btnLoad.Location = new Point(582, 68);
             btnLoad.Name = "btnLoad";
-            btnLoad.Size = new Size(78, 30);
+            btnLoad.Size = new Size(137, 39);
             btnLoad.TabIndex = 8;
             btnLoad.Text = "Load";
             btnLoad.UseVisualStyleBackColor = true;
-            //
+            // 
             // btnDelete
-            //
-            btnDelete.Location = new Point(352, 72);
+            // 
+            btnDelete.Location = new Point(457, 68);
             btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(78, 30);
+            btnDelete.Size = new Size(119, 39);
             btnDelete.TabIndex = 7;
             btnDelete.Text = "Delete";
             btnDelete.UseVisualStyleBackColor = true;
-            //
+            // 
             // btnUpdate
-            //
-            btnUpdate.Location = new Point(268, 72);
+            // 
+            btnUpdate.Location = new Point(331, 68);
             btnUpdate.Name = "btnUpdate";
-            btnUpdate.Size = new Size(78, 30);
+            btnUpdate.Size = new Size(120, 39);
             btnUpdate.TabIndex = 6;
             btnUpdate.Text = "Update";
             btnUpdate.UseVisualStyleBackColor = true;
-            //
+            // 
             // btnInsert
-            //
-            btnInsert.Location = new Point(184, 72);
+            // 
+            btnInsert.Location = new Point(221, 68);
             btnInsert.Name = "btnInsert";
-            btnInsert.Size = new Size(78, 30);
+            btnInsert.Size = new Size(104, 39);
             btnInsert.TabIndex = 5;
             btnInsert.Text = "Insert";
             btnInsert.UseVisualStyleBackColor = true;
-            //
+            // 
             // btnReset
-            //
-            btnReset.Location = new Point(100, 72);
+            // 
+            btnReset.Location = new Point(100, 68);
             btnReset.Name = "btnReset";
-            btnReset.Size = new Size(78, 30);
+            btnReset.Size = new Size(115, 39);
             btnReset.TabIndex = 4;
             btnReset.Text = "Reset";
             btnReset.UseVisualStyleBackColor = true;
-            //
+            // 
             // txtTenLoai
-            //
+            // 
             txtTenLoai.Location = new Point(412, 26);
             txtTenLoai.MaxLength = 50;
             txtTenLoai.Name = "txtTenLoai";
-            txtTenLoai.Size = new Size(355, 27);
+            txtTenLoai.Size = new Size(550, 27);
             txtTenLoai.TabIndex = 3;
-            //
+            // 
             // lbTenLoai
-            //
+            // 
             lbTenLoai.AutoSize = true;
             lbTenLoai.Location = new Point(330, 31);
             lbTenLoai.Name = "lbTenLoai";
-            lbTenLoai.Size = new Size(71, 19);
+            lbTenLoai.Size = new Size(72, 19);
             lbTenLoai.TabIndex = 2;
             lbTenLoai.Text = "Tên Loại";
-            //
+            // 
             // txtMaLoai
-            //
+            // 
             txtMaLoai.Location = new Point(100, 26);
             txtMaLoai.MaxLength = 10;
             txtMaLoai.Name = "txtMaLoai";
             txtMaLoai.Size = new Size(200, 27);
             txtMaLoai.TabIndex = 1;
-            //
+            // 
             // lbMaLoai
-            //
+            // 
             lbMaLoai.AutoSize = true;
             lbMaLoai.Location = new Point(15, 31);
             lbMaLoai.Name = "lbMaLoai";
             lbMaLoai.Size = new Size(68, 19);
             lbMaLoai.TabIndex = 0;
             lbMaLoai.Text = "Mã Loại";
-            //
+            // 
             // dgvLoaiSanPham
-            //
+            // 
             dgvLoaiSanPham.AllowUserToAddRows = false;
             dgvLoaiSanPham.AllowUserToDeleteRows = false;
             dgvLoaiSanPham.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvLoaiSanPham.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvLoaiSanPham.Location = new Point(12, 279);
+            dgvLoaiSanPham.Location = new Point(12, 240);
             dgvLoaiSanPham.MultiSelect = false;
             dgvLoaiSanPham.Name = "dgvLoaiSanPham";
             dgvLoaiSanPham.ReadOnly = true;
             dgvLoaiSanPham.RowHeadersWidth = 51;
             dgvLoaiSanPham.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvLoaiSanPham.Size = new Size(776, 338);
+            dgvLoaiSanPham.Size = new Size(968, 377);
             dgvLoaiSanPham.TabIndex = 2;
-            //
+            // 
             // frmLoaiSanPham
-            //
+            // 
             AutoScaleDimensions = new SizeF(10F, 19F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
-            ClientSize = new Size(800, 629);
+            ClientSize = new Size(992, 629);
             Controls.Add(dgvLoaiSanPham);
             Controls.Add(groupBox1);
             Controls.Add(label1);

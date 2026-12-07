@@ -36,7 +36,7 @@ namespace QLBH.GUI
 
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             lblTieuDe = new Label();
             grpThongTin = new GroupBox();
             lblMaKH = new Label();
@@ -46,6 +46,7 @@ namespace QLBH.GUI
             lblPhai = new Label();
             txtMaKH = new TextBox();
             txtTenKH = new TextBox();
+            btnLoad = new Button();
             txtDiaChi = new TextBox();
             txtDienThoai = new TextBox();
             rdoNam = new RadioButton();
@@ -54,7 +55,6 @@ namespace QLBH.GUI
             btnUpdate = new Button();
             btnDelete = new Button();
             btnReset = new Button();
-            btnLoad = new Button();
             lblTimKiem = new Label();
             txtTimKiem = new TextBox();
             btnSearch = new Button();
@@ -67,7 +67,7 @@ namespace QLBH.GUI
             // lblTieuDe
             // 
             lblTieuDe.Font = new Font("Segoe UI", 17F, FontStyle.Bold);
-            lblTieuDe.Location = new Point(73, 12);
+            lblTieuDe.Location = new Point(147, 9);
             lblTieuDe.Margin = new Padding(4, 0, 4, 0);
             lblTieuDe.Name = "lblTieuDe";
             lblTieuDe.Size = new Size(700, 53);
@@ -97,7 +97,7 @@ namespace QLBH.GUI
             grpThongTin.Margin = new Padding(4);
             grpThongTin.Name = "grpThongTin";
             grpThongTin.Padding = new Padding(4);
-            grpThongTin.Size = new Size(800, 224);
+            grpThongTin.Size = new Size(962, 178);
             grpThongTin.TabIndex = 1;
             grpThongTin.TabStop = false;
             grpThongTin.Text = "Thông tin khách hàng";
@@ -136,7 +136,7 @@ namespace QLBH.GUI
             // lblDienThoai
             // 
             lblDienThoai.AutoSize = true;
-            lblDienThoai.Location = new Point(359, 83);
+            lblDienThoai.Location = new Point(436, 81);
             lblDienThoai.Margin = new Padding(4, 0, 4, 0);
             lblDienThoai.Name = "lblDienThoai";
             lblDienThoai.Size = new Size(85, 19);
@@ -146,7 +146,7 @@ namespace QLBH.GUI
             // lblPhai
             // 
             lblPhai.AutoSize = true;
-            lblPhai.Location = new Point(28, 125);
+            lblPhai.Location = new Point(759, 81);
             lblPhai.Margin = new Padding(4, 0, 4, 0);
             lblPhai.Name = "lblPhai";
             lblPhai.Size = new Size(41, 19);
@@ -168,8 +168,18 @@ namespace QLBH.GUI
             txtTenKH.Margin = new Padding(4);
             txtTenKH.MaxLength = 50;
             txtTenKH.Name = "txtTenKH";
-            txtTenKH.Size = new Size(325, 27);
+            txtTenKH.Size = new Size(501, 27);
             txtTenKH.TabIndex = 6;
+            // 
+            // btnLoad
+            // 
+            btnLoad.Location = new Point(863, 125);
+            btnLoad.Margin = new Padding(4);
+            btnLoad.Name = "btnLoad";
+            btnLoad.Size = new Size(91, 43);
+            btnLoad.TabIndex = 15;
+            btnLoad.Text = "Tải lại";
+            btnLoad.Click += btnLoad_Click;
             // 
             // txtDiaChi
             // 
@@ -177,22 +187,22 @@ namespace QLBH.GUI
             txtDiaChi.Margin = new Padding(4);
             txtDiaChi.MaxLength = 50;
             txtDiaChi.Name = "txtDiaChi";
-            txtDiaChi.Size = new Size(265, 27);
+            txtDiaChi.Size = new Size(334, 27);
             txtDiaChi.TabIndex = 7;
             // 
             // txtDienThoai
             // 
-            txtDienThoai.Location = new Point(453, 78);
+            txtDienThoai.Location = new Point(529, 75);
             txtDienThoai.Margin = new Padding(4);
             txtDienThoai.MaxLength = 15;
             txtDienThoai.Name = "txtDienThoai";
-            txtDienThoai.Size = new Size(325, 27);
+            txtDienThoai.Size = new Size(209, 27);
             txtDienThoai.TabIndex = 8;
             // 
             // rdoNam
             // 
             rdoNam.AutoSize = true;
-            rdoNam.Location = new Point(80, 125);
+            rdoNam.Location = new Point(817, 79);
             rdoNam.Margin = new Padding(4);
             rdoNam.Name = "rdoNam";
             rdoNam.Size = new Size(65, 23);
@@ -202,7 +212,7 @@ namespace QLBH.GUI
             // rdoNu
             // 
             rdoNu.AutoSize = true;
-            rdoNu.Location = new Point(153, 125);
+            rdoNu.Location = new Point(902, 79);
             rdoNu.Margin = new Padding(4);
             rdoNu.Name = "rdoNu";
             rdoNu.Size = new Size(52, 23);
@@ -211,7 +221,7 @@ namespace QLBH.GUI
             // 
             // btnInsert
             // 
-            btnInsert.Location = new Point(304, 156);
+            btnInsert.Location = new Point(477, 125);
             btnInsert.Margin = new Padding(4);
             btnInsert.Name = "btnInsert";
             btnInsert.Size = new Size(91, 43);
@@ -221,7 +231,7 @@ namespace QLBH.GUI
             // 
             // btnUpdate
             // 
-            btnUpdate.Location = new Point(403, 156);
+            btnUpdate.Location = new Point(576, 125);
             btnUpdate.Margin = new Padding(4);
             btnUpdate.Name = "btnUpdate";
             btnUpdate.Size = new Size(89, 43);
@@ -231,7 +241,7 @@ namespace QLBH.GUI
             // 
             // btnDelete
             // 
-            btnDelete.Location = new Point(500, 156);
+            btnDelete.Location = new Point(676, 125);
             btnDelete.Margin = new Padding(4);
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(78, 43);
@@ -241,7 +251,7 @@ namespace QLBH.GUI
             // 
             // btnReset
             // 
-            btnReset.Location = new Point(586, 156);
+            btnReset.Location = new Point(762, 125);
             btnReset.Margin = new Padding(4);
             btnReset.Name = "btnReset";
             btnReset.Size = new Size(93, 43);
@@ -249,20 +259,10 @@ namespace QLBH.GUI
             btnReset.Text = "Làm mới";
             btnReset.Click += btnReset_Click;
             // 
-            // btnLoad
-            // 
-            btnLoad.Location = new Point(687, 156);
-            btnLoad.Margin = new Padding(4);
-            btnLoad.Name = "btnLoad";
-            btnLoad.Size = new Size(91, 43);
-            btnLoad.TabIndex = 15;
-            btnLoad.Text = "Tải lại";
-            btnLoad.Click += btnLoad_Click;
-            // 
             // lblTimKiem
             // 
             lblTimKiem.AutoSize = true;
-            lblTimKiem.Location = new Point(17, 308);
+            lblTimKiem.Location = new Point(17, 259);
             lblTimKiem.Margin = new Padding(4, 0, 4, 0);
             lblTimKiem.Name = "lblTimKiem";
             lblTimKiem.Size = new Size(122, 19);
@@ -271,18 +271,18 @@ namespace QLBH.GUI
             // 
             // txtTimKiem
             // 
-            txtTimKiem.Location = new Point(147, 305);
+            txtTimKiem.Location = new Point(147, 256);
             txtTimKiem.Margin = new Padding(4);
             txtTimKiem.Name = "txtTimKiem";
-            txtTimKiem.Size = new Size(501, 27);
+            txtTimKiem.Size = new Size(663, 27);
             txtTimKiem.TabIndex = 3;
             // 
             // btnSearch
             // 
-            btnSearch.Location = new Point(656, 305);
+            btnSearch.Location = new Point(818, 255);
             btnSearch.Margin = new Padding(4);
             btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(161, 27);
+            btnSearch.Size = new Size(161, 28);
             btnSearch.TabIndex = 4;
             btnSearch.Text = "Tìm";
             btnSearch.Click += btnSearch_Click;
@@ -292,23 +292,23 @@ namespace QLBH.GUI
             dgvKhachHang.AllowUserToAddRows = false;
             dgvKhachHang.AllowUserToDeleteRows = false;
             dgvKhachHang.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = SystemColors.Control;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            dataGridViewCellStyle2.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            dgvKhachHang.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = SystemColors.Control;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dgvKhachHang.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvKhachHang.ColumnHeadersHeight = 29;
-            dgvKhachHang.Location = new Point(17, 340);
+            dgvKhachHang.Location = new Point(17, 291);
             dgvKhachHang.Margin = new Padding(4);
             dgvKhachHang.MultiSelect = false;
             dgvKhachHang.Name = "dgvKhachHang";
             dgvKhachHang.ReadOnly = true;
             dgvKhachHang.RowHeadersWidth = 51;
             dgvKhachHang.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvKhachHang.Size = new Size(800, 283);
+            dgvKhachHang.Size = new Size(962, 332);
             dgvKhachHang.TabIndex = 5;
             dgvKhachHang.CellClick += dgvKhachHang_CellClick;
             // 
@@ -326,7 +326,7 @@ namespace QLBH.GUI
             AutoScaleDimensions = new SizeF(10F, 19F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(243, 244, 246);
-            ClientSize = new Size(827, 636);
+            ClientSize = new Size(992, 636);
             Controls.Add(lblTieuDe);
             Controls.Add(grpThongTin);
             Controls.Add(lblTimKiem);
