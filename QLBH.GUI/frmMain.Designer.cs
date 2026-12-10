@@ -33,6 +33,8 @@
             lblNguoiDung = new Label();
             lblTenCuaHang = new Label();
             pnlMenu = new Panel();
+            btnThietLap = new Button();
+            btnNhapXuat = new Button();
             btnDangXuat = new Button();
             btnHoaDon = new Button();
             btnKhachHang = new Button();
@@ -61,9 +63,10 @@
             // 
             // lblNguoiDung
             // 
+            lblNguoiDung.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblNguoiDung.AutoSize = true;
             lblNguoiDung.ForeColor = Color.Black;
-            lblNguoiDung.Location = new Point(1064, 23);
+            lblNguoiDung.Location = new Point(1062, 22);
             lblNguoiDung.Margin = new Padding(2, 0, 2, 0);
             lblNguoiDung.Name = "lblNguoiDung";
             lblNguoiDung.Size = new Size(116, 19);
@@ -87,6 +90,8 @@
             // pnlMenu
             // 
             pnlMenu.BackColor = Color.FromArgb(31, 41, 55);
+            pnlMenu.Controls.Add(btnThietLap);
+            pnlMenu.Controls.Add(btnNhapXuat);
             pnlMenu.Controls.Add(btnDangXuat);
             pnlMenu.Controls.Add(btnHoaDon);
             pnlMenu.Controls.Add(btnKhachHang);
@@ -98,6 +103,40 @@
             pnlMenu.Name = "pnlMenu";
             pnlMenu.Size = new Size(188, 636);
             pnlMenu.TabIndex = 1;
+            // 
+            // btnThietLap
+            // 
+            btnThietLap.FlatStyle = FlatStyle.Popup;
+            btnThietLap.Font = new Font("Microsoft Sans Serif", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnThietLap.ForeColor = Color.White;
+            btnThietLap.Image = (Image)resources.GetObject("btnThietLap.Image");
+            btnThietLap.ImageAlign = ContentAlignment.MiddleLeft;
+            btnThietLap.Location = new Point(0, 348);
+            btnThietLap.Margin = new Padding(2, 3, 2, 3);
+            btnThietLap.Name = "btnThietLap";
+            btnThietLap.Size = new Size(188, 61);
+            btnThietLap.TabIndex = 7;
+            btnThietLap.Text = "Thiết lập";
+            btnThietLap.TextAlign = ContentAlignment.MiddleLeft;
+            btnThietLap.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnThietLap.UseVisualStyleBackColor = true;
+            // 
+            // btnNhapXuat
+            // 
+            btnNhapXuat.FlatStyle = FlatStyle.Popup;
+            btnNhapXuat.Font = new Font("Microsoft Sans Serif", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnNhapXuat.ForeColor = Color.White;
+            btnNhapXuat.Image = (Image)resources.GetObject("btnNhapXuat.Image");
+            btnNhapXuat.ImageAlign = ContentAlignment.MiddleLeft;
+            btnNhapXuat.Location = new Point(0, 288);
+            btnNhapXuat.Margin = new Padding(2, 3, 2, 3);
+            btnNhapXuat.Name = "btnNhapXuat";
+            btnNhapXuat.Size = new Size(188, 61);
+            btnNhapXuat.TabIndex = 6;
+            btnNhapXuat.Text = "Nhập/Xuất SP";
+            btnNhapXuat.TextAlign = ContentAlignment.MiddleLeft;
+            btnNhapXuat.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnNhapXuat.UseVisualStyleBackColor = true;
             // 
             // btnDangXuat
             // 
@@ -264,5 +303,7 @@
         private Label lblTenCuaHang;
         private Panel pnlContent;
         private PictureBox pictureBox1;
+        private Button btnThietLap;
+        private Button btnNhapXuat;
     }
 }

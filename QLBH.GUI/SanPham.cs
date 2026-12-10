@@ -14,6 +14,26 @@ namespace QLBH.GUI
             btnDelete.Click += btnDelete_Click;
             btnReset.Click += btnReset_Click;
             btnSearch.Click += btnSearch_Click;
+            btnLSNhapXuat.Click += btnLSNhapXuat_Click;
+        }
+
+        private void btnLSNhapXuat_Click(object? sender, EventArgs e)
+        {
+            /*throw new NotImplementedException();*/
+            if (!dangSua || dgvSanPham.CurrentRow == null)
+            {
+                MessageBox.Show("Vui lòng chọn sản phẩm để xem lịch sử nhập xuất.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            string maSP = dgvSanPham.CurrentRow.Cells["MaSP"].Value?.ToString() ?? string.Empty;
+            string tenSP = dgvSanPham.CurrentRow.Cells["TenSP"].Value?.ToString() ?? string.Empty;
+            if (string.IsNullOrWhiteSpace(maSP))
+            {
+                MessageBox.Show("Mã sản phẩm không được để trống.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            using frmLichSuNhapXuat lichSuNhapXuatForm = new frmLichSuNhapXuat(maSP, tenSP);
+            lichSuNhapXuatForm.ShowDialog();
         }
 
         private void frmSanPham_Load(object sender, EventArgs e)
