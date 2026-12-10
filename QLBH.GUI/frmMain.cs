@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -37,6 +37,11 @@ namespace QLBH.GUI
 
             formCon.Show();
         }
+        private void btnNhanVien_Click(object sender, EventArgs e)
+        {
+            MoFormCon(new frmNhanVien());
+        }
+
         private void btnDashboard_Click(object sender, EventArgs e)
         {
             MoFormCon(new frmOverview());

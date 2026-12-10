@@ -35,6 +35,7 @@
             pnlMenu = new Panel();
             btnDangXuat = new Button();
             btnHoaDon = new Button();
+            btnNhanVien = new Button();
             btnKhachHang = new Button();
             btnLoaiSanPham = new Button();
             btnSanPham = new Button();
@@ -88,6 +89,7 @@
             // 
             pnlMenu.BackColor = Color.FromArgb(31, 41, 55);
             pnlMenu.Controls.Add(btnDangXuat);
+            pnlMenu.Controls.Add(btnNhanVien);
             pnlMenu.Controls.Add(btnHoaDon);
             pnlMenu.Controls.Add(btnKhachHang);
             pnlMenu.Controls.Add(btnLoaiSanPham);
@@ -204,6 +206,24 @@
             button1.UseVisualStyleBackColor = false;
             button1.Click += btnDashboard_Click;
             // 
+            // btnNhanVien
+            // 
+            btnNhanVien.FlatStyle = FlatStyle.Popup;
+            btnNhanVien.Font = new Font("Microsoft Sans Serif", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnNhanVien.ForeColor = Color.White;
+            btnNhanVien.Image = (Image)resources.GetObject("btnKhachHang.Image");
+            btnNhanVien.ImageAlign = ContentAlignment.MiddleLeft;
+            btnNhanVien.Location = new Point(1, 291);
+            btnNhanVien.Margin = new Padding(2, 3, 2, 3);
+            btnNhanVien.Name = "btnNhanVien";
+            btnNhanVien.Size = new Size(188, 61);
+            btnNhanVien.TabIndex = 6;
+            btnNhanVien.Text = "Nhân Viên";
+            btnNhanVien.TextAlign = ContentAlignment.MiddleLeft;
+            btnNhanVien.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnNhanVien.UseVisualStyleBackColor = true;
+            btnNhanVien.Click += btnNhanVien_Click;
+            // 
             // pnlContent
             // 
             pnlContent.AllowDrop = true;
@@ -261,6 +281,7 @@
         private Button btnKhachHang;
         private Button btnDangXuat;
         private Button btnHoaDon;
+        private Button btnNhanVien;
         private Label lblTenCuaHang;
         private Panel pnlContent;
         private PictureBox pictureBox1;
