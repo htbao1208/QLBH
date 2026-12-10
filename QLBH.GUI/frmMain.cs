@@ -38,7 +38,7 @@ namespace QLBH.GUI
         }
         private void btnDashboard_Click(object sender, EventArgs e)
         {
-            MoFormCon(new frmOverview());
+            MoFormCon(new frmDashboard());
         }
         private void btnSanPham_Click(object sender, EventArgs e)
         {
