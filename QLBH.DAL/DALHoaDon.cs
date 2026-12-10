@@ -171,24 +171,8 @@ namespace QLBH.DAL
         private static void KiemTraTonKho(SqlConnection connection,
             SqlTransaction transaction, DTOHoaDon hoaDon)
         {
-            var dongSanPham = hoaDon.ChiTiet.OrderBy(d => d.MaSP, StringComparer.OrdinalIgnoreCase).ToList();
-
-            // Khóa theo cùng thứ tự mã sản phẩm giữa các hóa đơn để hạn chế xung đột.
-            using (var khoa = new SqlCommand(@"
-                SELECT MaSP FROM dbo.SanPham WITH (UPDLOCK, HOLDLOCK)
-                WHERE MaSP = @MaSP", connection, transaction))
-            {
-                khoa.Parameters.Add("@MaSP", SqlDbType.VarChar, 10);
-                foreach (var dong in dongSanPham)
-                {
-                    khoa.Parameters["@MaSP"].Value = dong.MaSP;
-                    if (khoa.ExecuteScalar() == null)
-                        throw new InvalidOperationException($"Sản phẩm {dong.MaSP} không còn tồn tại.");
-                }
-            }
-
             // Khi sửa, cộng lại số lượng đã xuất của chính hóa đơn này.
-            // Như vậy phần số lượng cũ không bị trừ lần thứ hai.
+            // Giao dịch Serializable giữ số liệu nhất quán cho đến khi ghi phiếu xuất.
             using var command = new SqlCommand(@"
                 SELECT v.TonKho + COALESCE((
                     SELECT SUM(CONVERT(bigint, ct.SoLuong))
@@ -199,7 +183,7 @@ namespace QLBH.DAL
                 FROM dbo.vw_TonKho v WHERE v.MaSP = @MaSP", connection, transaction);
             command.Parameters.Add("@MaHD", SqlDbType.VarChar, 10).Value = hoaDon.MaHD;
             command.Parameters.Add("@MaSP", SqlDbType.VarChar, 10);
-            foreach (var dong in dongSanPham)
+            foreach (var dong in hoaDon.ChiTiet.OrderBy(d => d.MaSP, StringComparer.OrdinalIgnoreCase))
             {
                 command.Parameters["@MaSP"].Value = dong.MaSP;
                 object? ketQua = command.ExecuteScalar();
@@ -218,7 +202,7 @@ namespace QLBH.DAL
         {
             int phieuId;
             using (var timPhieu = new SqlCommand(@"
-                SELECT Id FROM dbo.PhieuKho WITH (UPDLOCK, HOLDLOCK)
+                SELECT Id FROM dbo.PhieuKho
                 WHERE MaHD = @MaHD AND Loai = 'X'", connection, transaction))
             {
                 timPhieu.Parameters.Add("@MaHD", SqlDbType.VarChar, 10).Value = hoaDon.MaHD;
@@ -281,15 +265,6 @@ namespace QLBH.DAL
         {
             TrongTransaction((connection, transaction) =>
             {
-                using (var khoa = new SqlCommand(@"
-                    SELECT MaHD FROM dbo.HoaDon WITH (UPDLOCK, HOLDLOCK) WHERE MaHD = @MaHD",
-                    connection, transaction))
-                {
-                    khoa.Parameters.Add("@MaHD", SqlDbType.VarChar, 10).Value = maHD;
-                    if (khoa.ExecuteScalar() == null)
-                        throw new InvalidOperationException("Hóa đơn không còn tồn tại. Vui lòng chọn lại hóa đơn.");
-                }
-
                 // ChiTietPhieuKho có ON DELETE CASCADE. Xóa phiếu xuất trước hóa đơn
                 // để khôi phục tồn kho và đáp ứng khóa ngoại PhieuKho.MaHD.
                 using (var xoaPhieu = new SqlCommand(
