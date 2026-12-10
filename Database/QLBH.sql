@@ -166,8 +166,71 @@ ALTER TABLE [dbo].[SanPham]  WITH CHECK ADD  CONSTRAINT [FK_SanPham_LoaiSanPham]
 REFERENCES [dbo].[LoaiSanPham] ([MaLoai])
 GO
 ALTER TABLE [dbo].[SanPham] CHECK CONSTRAINT [FK_SanPham_LoaiSanPham]
-GO
-USE [master]
-GO
-ALTER DATABASE [QLBH] SET  READ_WRITE 
+
+CREATE TABLE dbo.ThietLap (
+        Id tinyint NOT NULL CONSTRAINT PK_ThietLap PRIMARY KEY CONSTRAINT CK_ThietLap_Id CHECK (Id = 1),
+        TenCuaHang nvarchar(100) NOT NULL, DiaChi nvarchar(150) NOT NULL, DienThoai varchar(20) NOT NULL,
+        CanhBaoTon int NOT NULL CONSTRAINT CK_ThietLap_CanhBao CHECK (CanhBaoTon >= 0)
+    );
+    INSERT dbo.ThietLap VALUES (1, N'Toybox', N'', '', 5);
+
+    CREATE TABLE dbo.TaiKhoan (
+        TenDangNhap varchar(40) COLLATE Latin1_General_100_CI_AS NOT NULL CONSTRAINT PK_TaiKhoan PRIMARY KEY,
+        MaNV varchar(10) NOT NULL CONSTRAINT UQ_TaiKhoan_MaNV UNIQUE REFERENCES dbo.NhanVien(MaNV),
+        MatKhauHash binary(32) NOT NULL, Muoi binary(16) NOT NULL, KhoiPhucHash binary(32) NOT NULL,
+        QuanTri bit NOT NULL, HoatDong bit NOT NULL CONSTRAINT DF_TaiKhoan_HoatDong DEFAULT(1),
+        SoLanSai int NOT NULL CONSTRAINT DF_TaiKhoan_SoLanSai DEFAULT(0), KhoaDen datetime2(0) NULL,
+        SaiKhoiPhuc int NOT NULL CONSTRAINT DF_TaiKhoan_SaiKhoiPhuc DEFAULT(0), KhoaKhoiPhucDen datetime2(0) NULL
+    );
+
+    CREATE TABLE dbo.PhieuKho (
+        Id int IDENTITY(1,1) NOT NULL CONSTRAINT PK_PhieuKho PRIMARY KEY,
+        Loai char(1) NOT NULL,
+        Ngay datetime2(0) NOT NULL,
+        MaHD varchar(10) NULL CONSTRAINT FK_PhieuKho_HoaDon REFERENCES dbo.HoaDon(MaHD),
+        MaNV varchar(10) NULL CONSTRAINT FK_PhieuKho_NhanVien REFERENCES dbo.NhanVien(MaNV),
+        GhiChu nvarchar(200) NOT NULL CONSTRAINT DF_PhieuKho_GhiChu DEFAULT(N''),
+        CONSTRAINT CK_PhieuKho_Loai CHECK ((Loai = 'N' AND MaHD IS NULL) OR (Loai = 'X' AND MaHD IS NOT NULL))
+    );
+    CREATE UNIQUE INDEX UX_PhieuKho_MaHD ON dbo.PhieuKho(MaHD) WHERE MaHD IS NOT NULL;
+
+    CREATE TABLE dbo.ChiTietPhieuKho (
+        PhieuId int NOT NULL CONSTRAINT FK_ChiTietPhieuKho_PhieuKho REFERENCES dbo.PhieuKho(Id) ON DELETE CASCADE,
+        MaSP varchar(10) NOT NULL CONSTRAINT FK_ChiTietPhieuKho_SanPham REFERENCES dbo.SanPham(MaSP),
+        SoLuong int NOT NULL CONSTRAINT CK_ChiTietPhieuKho_SoLuong CHECK (SoLuong > 0),
+        DonGia int NOT NULL CONSTRAINT CK_ChiTietPhieuKho_DonGia CHECK (DonGia >= 0),
+        CONSTRAINT PK_ChiTietPhieuKho PRIMARY KEY (PhieuId, MaSP)
+    );
+    CREATE INDEX IX_ChiTietPhieuKho_MaSP ON dbo.ChiTietPhieuKho(MaSP) INCLUDE (SoLuong, DonGia);
+
+    EXEC(N'CREATE VIEW dbo.vw_TonKho AS
+        SELECT sp.MaSP, COALESCE(SUM(CASE WHEN p.Loai = ''N'' THEN CONVERT(bigint, ct.SoLuong)
+            WHEN p.Loai = ''X'' THEN -CONVERT(bigint, ct.SoLuong) ELSE CONVERT(bigint, 0) END), 0) AS TonKho
+        FROM dbo.SanPham sp LEFT JOIN dbo.ChiTietPhieuKho ct ON ct.MaSP = sp.MaSP
+        LEFT JOIN dbo.PhieuKho p ON p.Id = ct.PhieuId GROUP BY sp.MaSP;');
+
+    INSERT dbo.PhieuKho (Loai, Ngay, GhiChu)
+        VALUES ('N', '2023-10-01T08:00:00', N'Nhập tồn đầu kỳ cho dữ liệu mẫu');
+    DECLARE @PhieuMoKho int = CONVERT(int, SCOPE_IDENTITY());
+    INSERT dbo.ChiTietPhieuKho (PhieuId, MaSP, SoLuong, DonGia)
+        SELECT @PhieuMoKho, MaSP, 40, COALESCE(DonGia, 0) FROM dbo.SanPham;
+    INSERT dbo.PhieuKho (Loai, Ngay, MaHD, MaNV, GhiChu)
+        SELECT 'X', COALESCE(NgayHD, SYSDATETIME()), MaHD, MaNV, N'Xuất theo hóa đơn mẫu'
+        FROM dbo.HoaDon;
+    INSERT dbo.ChiTietPhieuKho (PhieuId, MaSP, SoLuong, DonGia)
+        SELECT p.Id, ct.MaSP, ct.SoLuong, COALESCE(ct.GiaBan, 0)
+        FROM dbo.ChiTietHoaDon ct JOIN dbo.PhieuKho p ON p.MaHD = ct.MaHD
+        WHERE ct.SoLuong > 0;
+    UPDATE hd SET ThanhTien = totals.Tong
+        FROM dbo.HoaDon hd CROSS APPLY (
+            SELECT SUM(SoLuong * GiaBan) AS Tong FROM dbo.ChiTietHoaDon WHERE MaHD = hd.MaHD
+        ) totals;
+
+    COMMIT;
+    PRINT N'Đã khởi tạo QLBH.';
+END TRY
+BEGIN CATCH
+    IF XACT_STATE() <> 0 ROLLBACK;
+    THROW;
+END CATCH;
 GO
