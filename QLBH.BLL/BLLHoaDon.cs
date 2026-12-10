@@ -11,7 +11,15 @@ namespace QLBH.BLL
         public DataTable LoadKhachHang() => dal.LoadKhachHang();
         public DataTable LoadNhanVien() => dal.LoadNhanVien();
         public DataTable LoadSanPham() => dal.LoadSanPham();
-        public DataTable LoadDanhSachHoaDon() => dal.LoadDanhSachHoaDon();
+
+        public DataTable LoadDanhSachHoaDon(string maHD = "", DateTime? tuNgay = null,
+            DateTime? denNgay = null, string? maKH = null, string? maNV = null)
+        {
+            if (tuNgay.HasValue && denNgay.HasValue && tuNgay.Value.Date > denNgay.Value.Date)
+                throw new ArgumentException("Từ ngày phải nhỏ hơn hoặc bằng đến ngày.");
+
+            return dal.LoadDanhSachHoaDon(maHD.Trim(), tuNgay?.Date, denNgay?.Date, maKH, maNV);
+        }
 
         private static string KiemTraMaHoaDon(string maHD)
         {
@@ -31,7 +39,7 @@ namespace QLBH.BLL
 
         public void XoaHoaDon(string maHD) => dal.XoaHoaDon(KiemTraMaHoaDon(maHD));
 
-        // SQL mẫu lưu ThanhTien bằng int, nên kiểm tra trước khi lưu.
+        // SQL hiện tại lưu ThanhTien bằng int, nên kiểm tra giới hạn trước khi lưu.
         public static int TinhTongTien(IEnumerable<DTOChiTietHoaDon> chiTiet)
         {
             decimal tong = 0;
@@ -76,11 +84,13 @@ namespace QLBH.BLL
                 throw new ArgumentException("Vui lòng chọn khách hàng.");
             if (hoaDon.MaNV.Length == 0 || hoaDon.MaNV.Length > 10)
                 throw new ArgumentException("Vui lòng chọn nhân viên lập hóa đơn.");
-            if (hoaDon.NgayHD < new DateTime(1753, 1, 1))
-                throw new ArgumentException("Ngày hóa đơn không hợp lệ.");
+            if (!hoaDon.NgayHD.HasValue || hoaDon.NgayHD.Value < new DateTime(1753, 1, 1))
+                throw new ArgumentException("Vui lòng chọn ngày hóa đơn hợp lệ.");
             if (hoaDon.ChiTiet.Count == 0)
                 throw new ArgumentException("Hóa đơn phải có ít nhất một dòng sản phẩm.");
 
+            foreach (var dong in hoaDon.ChiTiet)
+                dong.MaSP = dong.MaSP.Trim();
             hoaDon.ThanhTien = TinhTongTien(hoaDon.ChiTiet);
         }
     }

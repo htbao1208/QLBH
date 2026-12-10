@@ -4,9 +4,14 @@ namespace QLBH.DTO
     {
         public string MaHD { get; set; } = string.Empty;
         public string MaKH { get; set; } = string.Empty;
+        public string TenKH { get; set; } = string.Empty;
         public string MaNV { get; set; } = string.Empty;
-        public DateTime NgayHD { get; set; } = DateTime.Today;
+        public string TenNV { get; set; } = string.Empty;
+        public DateTime? NgayHD { get; set; } = DateTime.Today;
         public int ThanhTien { get; set; }
+        public string TenCuaHang { get; set; } = "Toybox";
+        public string DiaChiCuaHang { get; set; } = string.Empty;
+        public string DienThoaiCuaHang { get; set; } = string.Empty;
         public List<DTOChiTietHoaDon> ChiTiet { get; set; } = new();
     }
 }

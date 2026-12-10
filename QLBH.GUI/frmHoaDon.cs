@@ -1,333 +1,214 @@
-using System.ComponentModel;
 using System.Data;
-using System.Globalization;
 using QLBH.BLL;
-using QLBH.DTO;
 
 namespace QLBH.GUI
 {
     public partial class frmHoaDon : Form
     {
         private readonly BLLHoaDon bllHoaDon = new();
-        private readonly BindingList<DTOChiTietHoaDon> chiTiet = new();
-        private string maHDDangChon = string.Empty;
         private bool duLieuDaSanSang;
 
         public frmHoaDon()
         {
             InitializeComponent();
-            dgvChiTiet.AutoGenerateColumns = false;
-            dgvChiTiet.DataSource = chiTiet;
         }
 
         private void frmHoaDon_Load(object? sender, EventArgs e)
         {
-            btnThemDong.Enabled = false;
-            btnLuu.Enabled = false;
+            TaiLaiDuLieu();
+        }
+
+        private void TaiLaiDuLieu()
+        {
             try
             {
-                // Lấy trực tiếp danh sách từ các bảng có sẵn, không phụ thuộc form khách hàng.
-                var khachHang = bllHoaDon.LoadKhachHang();
-                var nhanVien = bllHoaDon.LoadNhanVien();
-                var sanPham = bllHoaDon.LoadSanPham();
-
-                cboKhachHang.DisplayMember = "HienThi";
-                cboKhachHang.ValueMember = "MaKH";
-                cboKhachHang.DataSource = khachHang;
-                cboKhachHang.SelectedIndex = -1;
-
-                cboNhanVien.DisplayMember = "HienThi";
-                cboNhanVien.ValueMember = "MaNV";
-                cboNhanVien.DataSource = nhanVien;
-                cboNhanVien.SelectedIndex = -1;
-
-                cboSanPham.DisplayMember = "HienThi";
-                cboSanPham.ValueMember = "MaSP";
-                cboSanPham.DataSource = sanPham;
-                cboSanPham.SelectedIndex = -1;
-
-                TaiDanhSachHoaDon();
-                duLieuDaSanSang = true;
-                LamTrongForm();
+                NapBoLoc(cboKhachHang, bllHoaDon.LoadKhachHang(), "MaKH");
+                NapBoLoc(cboNhanVien, bllHoaDon.LoadNhanVien(), "MaNV");
+                txtTimMaHD.Clear();
+                dtpTuNgay.Value = DateTime.Today;
+                dtpDenNgay.Value = DateTime.Today;
+                dtpTuNgay.Checked = false;
+                dtpDenNgay.Checked = false;
+                NapDanhSach();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Không thể tải dữ liệu hóa đơn: " + ex.Message
-                    + "\nVui lòng kiểm tra kết nối và mở lại form.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                duLieuDaSanSang = false;
+                dgvHoaDon.DataSource = null;
+                lblSoHoaDon.Text = "Chưa tải được hóa đơn";
+                CapNhatTrangThaiNut();
+                MessageBox.Show("Không thể tải dữ liệu hóa đơn: " + ex.Message,
+                    "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void cboSanPham_SelectedIndexChanged(object? sender, EventArgs e)
+        private static void NapBoLoc(ComboBox combo, DataTable duLieu, string cotMa)
         {
-            if (cboSanPham.SelectedItem is DataRowView row && row["DonGia"] != DBNull.Value)
-                txtGiaBan.Text = Convert.ToInt32(row["DonGia"]).ToString("N0");
-            else
-                txtGiaBan.Clear();
+            DataRow tatCa = duLieu.NewRow();
+            tatCa[cotMa] = string.Empty;
+            tatCa["HienThi"] = "Tất cả";
+            duLieu.Rows.InsertAt(tatCa, 0);
+            combo.DisplayMember = "HienThi";
+            combo.ValueMember = cotMa;
+            combo.DataSource = duLieu;
+            combo.SelectedIndex = 0;
         }
 
-        private void btnThemDong_Click(object? sender, EventArgs e)
-        {
-            if (cboSanPham.SelectedItem is not DataRowView row)
-            {
-                MessageBox.Show("Vui lòng chọn sản phẩm.", "Thông báo");
-                cboSanPham.Focus();
-                return;
-            }
-            if (!int.TryParse(nudSoLuong.Text, NumberStyles.Integer | NumberStyles.AllowThousands,
-                CultureInfo.CurrentCulture, out int soLuong) || soLuong <= 0)
-            {
-                MessageBox.Show("Số lượng phải là số nguyên lớn hơn 0.", "Thông báo");
-                nudSoLuong.Focus();
-                return;
-            }
-            if (row["DonGia"] == DBNull.Value)
-            {
-                MessageBox.Show("Sản phẩm chưa có đơn giá, không thể thêm vào hóa đơn.", "Thông báo");
-                return;
-            }
+        private string? MaHoaDonDangChon =>
+            dgvHoaDon.SelectedRows.Count > 0 &&
+            dgvHoaDon.SelectedRows[0].DataBoundItem is DataRowView row
+                ? Convert.ToString(row["MaHD"])
+                : null;
 
-            try
+        private void NapDanhSach(string? maHDCanChon = null)
+        {
+            DataTable duLieu = bllHoaDon.LoadDanhSachHoaDon(
+                txtTimMaHD.Text,
+                dtpTuNgay.Checked ? dtpTuNgay.Value.Date : null,
+                dtpDenNgay.Checked ? dtpDenNgay.Value.Date : null,
+                cboKhachHang.SelectedValue?.ToString(),
+                cboNhanVien.SelectedValue?.ToString());
+
+            dgvHoaDon.DataSource = duLieu;
+            dgvHoaDon.ClearSelection();
+            if (!string.IsNullOrEmpty(maHDCanChon))
             {
-                var dong = new DTOChiTietHoaDon
+                foreach (DataGridViewRow row in dgvHoaDon.Rows)
                 {
-                    MaSP = Convert.ToString(row["MaSP"]) ?? string.Empty,
-                    TenSP = Convert.ToString(row["TenSP"]) ?? string.Empty,
-                    DVTinh = Convert.ToString(row["DVTinh"]) ?? string.Empty,
-                    SoLuong = soLuong,
-                    GiaBan = Convert.ToInt32(row["DonGia"])
-                };
-                // Kiểm tra trùng dòng và giới hạn tiền trước khi thay đổi bảng chi tiết.
-                int tongTien = BLLHoaDon.TinhTongTien(chiTiet.Append(dong));
-                chiTiet.Add(dong);
-                HienThiTongTien(tongTien);
-                nudSoLuong.Value = 1;
+                    if (row.DataBoundItem is DataRowView data &&
+                        string.Equals(Convert.ToString(data["MaHD"]), maHDCanChon,
+                            StringComparison.OrdinalIgnoreCase))
+                    {
+                        dgvHoaDon.CurrentCell = row.Cells[colMaHD.Index];
+                        row.Selected = true;
+                        break;
+                    }
+                }
             }
-            catch (ArgumentException ex)
-            {
-                MessageBox.Show(ex.Message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
-        }
 
-        private void btnXoaDong_Click(object? sender, EventArgs e)
-        {
-            if (dgvChiTiet.CurrentRow?.DataBoundItem is not DTOChiTietHoaDon dong)
-            {
-                MessageBox.Show("Vui lòng chọn dòng sản phẩm cần xóa.", "Thông báo");
-                return;
-            }
-            chiTiet.Remove(dong);
-            HienThiTongTien(BLLHoaDon.TinhTongTien(chiTiet));
-        }
-
-        private void HienThiTongTien(int tongTien)
-        {
-            lblTongTien.Text = $"Tổng tiền: {tongTien:N0} đồng";
-        }
-
-        private void TaiDanhSachHoaDon()
-        {
-            var danhSach = bllHoaDon.LoadDanhSachHoaDon();
-            cboDanhSachHoaDon.DisplayMember = "HienThi";
-            cboDanhSachHoaDon.ValueMember = "MaHD";
-            cboDanhSachHoaDon.DataSource = danhSach;
-            cboDanhSachHoaDon.SelectedIndex = -1;
-        }
-
-        private void cboDanhSachHoaDon_SelectionChangeCommitted(object? sender, EventArgs e)
-        {
-            string maHD = cboDanhSachHoaDon.SelectedValue?.ToString() ?? string.Empty;
-            if (maHD.Length == 0) return;
-            try
-            {
-                HienThiHoaDon(maHD);
-            }
-            catch (Exception ex)
-            {
-                LamTrongForm();
-                MessageBox.Show("Không thể tải hóa đơn: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
-        private void HienThiHoaDon(string maHD)
-        {
-            // Đọc xong và kiểm tra trước khi thay đổi dữ liệu đang hiển thị.
-            var hoaDon = bllHoaDon.LayHoaDon(maHD);
-            dgvChiTiet.CancelEdit();
-            maHDDangChon = hoaDon.MaHD;
-            txtMaHD.Text = hoaDon.MaHD;
-            cboKhachHang.SelectedValue = hoaDon.MaKH;
-            cboNhanVien.SelectedValue = hoaDon.MaNV;
-            dtpNgayHD.Value = hoaDon.NgayHD.Date;
-            cboSanPham.SelectedIndex = -1;
-            txtGiaBan.Clear();
-            nudSoLuong.Value = 0;
-            chiTiet.Clear();
-            foreach (var dong in hoaDon.ChiTiet) chiTiet.Add(dong);
-            HienThiTongTien(hoaDon.ThanhTien);
+            lblSoHoaDon.Text = $"Tổng số: {duLieu.Rows.Count:N0} hóa đơn";
+            duLieuDaSanSang = true;
             CapNhatTrangThaiNut();
         }
 
         private void CapNhatTrangThaiNut()
         {
-            bool dangSua = maHDDangChon.Length > 0;
-            txtMaHD.ReadOnly = dangSua;
-            btnLuu.Enabled = duLieuDaSanSang && !dangSua;
-            btnCapNhat.Enabled = duLieuDaSanSang && dangSua;
-            btnXoaHoaDon.Enabled = duLieuDaSanSang && dangSua;
-            btnThemDong.Enabled = duLieuDaSanSang;
+            bool daChon = duLieuDaSanSang && MaHoaDonDangChon != null;
+            btnThem.Enabled = duLieuDaSanSang;
+            btnChiTiet.Enabled = daChon;
+            btnSua.Enabled = daChon;
+            btnXoa.Enabled = daChon;
         }
 
-        private void LamTrongForm()
+        private void dgvHoaDon_SelectionChanged(object? sender, EventArgs e)
         {
-            dgvChiTiet.CancelEdit();
-            maHDDangChon = string.Empty;
-            cboDanhSachHoaDon.SelectedIndex = -1;
-            chiTiet.Clear();
-            txtMaHD.Clear();
-            cboKhachHang.SelectedIndex = -1;
-            cboNhanVien.SelectedIndex = -1;
-            cboSanPham.SelectedIndex = -1;
-            txtGiaBan.Clear();
-            nudSoLuong.Value = 0;
-            dtpNgayHD.Value = DateTime.Today;
-            HienThiTongTien(0);
             CapNhatTrangThaiNut();
-            txtMaHD.Focus();
         }
 
-        private void btnLamTrong_Click(object? sender, EventArgs e) => LamTrongForm();
-
-        private DTOHoaDon LayDuLieuTuForm() => new()
-        {
-            MaHD = txtMaHD.Text.Trim(),
-            MaKH = cboKhachHang.SelectedValue?.ToString() ?? string.Empty,
-            MaNV = cboNhanVien.SelectedValue?.ToString() ?? string.Empty,
-            NgayHD = dtpNgayHD.Value.Date,
-            ChiTiet = chiTiet.ToList()
-        };
-
-        private void LamMoiDanhSachSauThaoTac(string? maHD = null)
+        private void btnTimKiem_Click(object? sender, EventArgs e)
         {
             try
             {
-                TaiDanhSachHoaDon();
-                if (maHD != null)
-                {
-                    cboDanhSachHoaDon.SelectedValue = maHD;
-                    HienThiHoaDon(maHD);
-                }
+                NapDanhSach();
             }
             catch (Exception ex)
             {
-                // Lệnh ghi đã commit; lỗi tải lại không phải là lỗi lưu/cập nhật/xóa.
-                MessageBox.Show("Đã xử lý hóa đơn thành công, nhưng chưa tải lại được danh sách: " + ex.Message,
+                MessageBox.Show("Không thể tra cứu hóa đơn: " + ex.Message,
                     "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
-        private void btnLuu_Click(object? sender, EventArgs e)
+        private void txtTimMaHD_KeyDown(object? sender, KeyEventArgs e)
         {
-            if (maHDDangChon.Length > 0 || !ValidateChildren() || !dgvChiTiet.EndEdit()) return;
-            var hoaDon = LayDuLieuTuForm();
-            btnLuu.Enabled = false;
-            try
+            if (e.KeyCode == Keys.Enter)
             {
-                bllHoaDon.LuuHoaDon(hoaDon);
+                e.SuppressKeyPress = true;
+                btnTimKiem_Click(sender, e);
             }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Không thể lưu hóa đơn: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-            finally
-            {
-                CapNhatTrangThaiNut();
-            }
-            MessageBox.Show($"Đã lưu hóa đơn {hoaDon.MaHD} và {hoaDon.ChiTiet.Count} dòng chi tiết.",
-                "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            LamTrongForm();
-            LamMoiDanhSachSauThaoTac();
         }
 
-        private void btnCapNhat_Click(object? sender, EventArgs e)
+        private void btnLamMoi_Click(object? sender, EventArgs e)
         {
-            if (maHDDangChon.Length == 0 || !ValidateChildren() || !dgvChiTiet.EndEdit()) return;
-            var hoaDon = LayDuLieuTuForm();
-            hoaDon.MaHD = maHDDangChon;
-            btnCapNhat.Enabled = false;
-            try
-            {
-                bllHoaDon.CapNhatHoaDon(hoaDon);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Không thể cập nhật hóa đơn: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-            finally
-            {
-                CapNhatTrangThaiNut();
-            }
-            MessageBox.Show("Đã cập nhật hóa đơn " + hoaDon.MaHD + ".", "Thành công");
-            LamMoiDanhSachSauThaoTac(hoaDon.MaHD);
+            TaiLaiDuLieu();
         }
 
-        private void btnXoaHoaDon_Click(object? sender, EventArgs e)
+        private void MoChiTiet(string? maHD, bool chiXem)
         {
-            if (maHDDangChon.Length == 0) return;
-            if (MessageBox.Show($"Bạn có chắc muốn xóa hóa đơn {maHDDangChon} và toàn bộ chi tiết?",
-                "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
-            btnXoaHoaDon.Enabled = false;
-            try
+            using var form = new frmChiTietHoaDon(maHD, chiXem);
+            form.ShowDialog(TopLevelControl ?? this);
+            if (form.DaThayDoiDuLieu)
             {
-                bllHoaDon.XoaHoaDon(maHDDangChon);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Không thể xóa hóa đơn: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-            finally
-            {
-                CapNhatTrangThaiNut();
-            }
-            MessageBox.Show("Đã xóa hóa đơn.", "Thành công");
-            LamTrongForm();
-            LamMoiDanhSachSauThaoTac();
-        }
-
-        private void dgvChiTiet_CellValidating(object? sender, DataGridViewCellValidatingEventArgs e)
-        {
-            if (e.RowIndex < 0 || e.ColumnIndex != colSoLuong.Index) return;
-            try
-            {
-                if (!int.TryParse(Convert.ToString(e.FormattedValue), NumberStyles.Integer | NumberStyles.AllowThousands,
-                    CultureInfo.CurrentCulture, out int soLuong) || soLuong <= 0)
-                    throw new ArgumentException("Số lượng phải là số nguyên lớn hơn 0.");
-                if (dgvChiTiet.Rows[e.RowIndex].DataBoundItem is not DTOChiTietHoaDon dongDangSua) return;
-                BLLHoaDon.TinhTongTien(chiTiet.Select(dong => new DTOChiTietHoaDon
+                try
                 {
-                    MaSP = dong.MaSP,
-                    SoLuong = ReferenceEquals(dong, dongDangSua) ? soLuong : dong.SoLuong,
-                    GiaBan = dong.GiaBan
-                }));
-                dgvChiTiet.Rows[e.RowIndex].ErrorText = string.Empty;
-            }
-            catch (ArgumentException ex)
-            {
-                e.Cancel = true;
-                dgvChiTiet.Rows[e.RowIndex].ErrorText = ex.Message;
-                MessageBox.Show(ex.Message, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    NapDanhSach(form.MaHoaDonHienTai);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Đã lưu hóa đơn, nhưng chưa tải lại được danh sách: " + ex.Message,
+                        "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
             }
         }
 
-        private void dgvChiTiet_CellEndEdit(object? sender, DataGridViewCellEventArgs e)
+        private void btnThem_Click(object? sender, EventArgs e)
         {
-            if (e.RowIndex < 0) return;
-            dgvChiTiet.Rows[e.RowIndex].ErrorText = string.Empty;
-            // Thành tiền là thuộc tính tính toán từ số lượng và giá bán.
-            dgvChiTiet.InvalidateRow(e.RowIndex);
-            HienThiTongTien(BLLHoaDon.TinhTongTien(chiTiet));
+            MoChiTiet(null, false);
+        }
+
+        private void btnChiTiet_Click(object? sender, EventArgs e)
+        {
+            if (MaHoaDonDangChon is string maHD)
+                MoChiTiet(maHD, true);
+        }
+
+        private void btnSua_Click(object? sender, EventArgs e)
+        {
+            if (MaHoaDonDangChon is string maHD)
+                MoChiTiet(maHD, false);
+        }
+
+        private void dgvHoaDon_CellDoubleClick(object? sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0 && dgvHoaDon.Rows[e.RowIndex].DataBoundItem is DataRowView row)
+                MoChiTiet(Convert.ToString(row["MaHD"]), true);
+        }
+
+        private void btnXoa_Click(object? sender, EventArgs e)
+        {
+            string? maHD = MaHoaDonDangChon;
+            if (maHD == null)
+                return;
+
+            if (MessageBox.Show($"Bạn có chắc muốn xóa hóa đơn {maHD} và phiếu xuất tương ứng?",
+                "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
+
+            btnXoa.Enabled = false;
+            try
+            {
+                bllHoaDon.XoaHoaDon(maHD);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Không thể xóa hóa đơn: " + ex.Message,
+                    "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                CapNhatTrangThaiNut();
+                return;
+            }
+
+            MessageBox.Show("Đã xóa hóa đơn và hoàn trả tồn kho.",
+                "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            try
+            {
+                NapDanhSach();
+            }
+            catch (Exception ex)
+            {
+                duLieuDaSanSang = false;
+                CapNhatTrangThaiNut();
+                MessageBox.Show("Đã xóa hóa đơn, nhưng chưa tải lại được danh sách: " + ex.Message,
+                    "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
     }
 }
