@@ -11,34 +11,38 @@ namespace QLBH.DAL
     {
         public DataTable loadSanPham()
         {
-           try
-            {
-                conn.Open();
-                SqlDataAdapter da = new SqlDataAdapter("Select * from SanPham", conn);
-                DataTable dt = new DataTable();
-                da.Fill(dt);
-                return dt;
+            const string sql = @" SELECT sp.MaSP, sp.TenSP, sp.DVTinh, sp.DonGia, sp.MaLoai,
+                                COALESCE(t.TonKho, 0) AS SoLuongTon
+                                FROM dbo.SanPham sp LEFT JOIN dbo.vw_TonKho t ON t.MaSP = sp.MaSP
+                                ORDER BY sp.MaSP;";
 
-            }
-            catch (Exception ex)
-            {
-                throw new Exception("Lỗi: " + ex.Message);
-            }
-            finally
-            {
-                conn.Close();
-            }
+            DataTable dt = new DataTable();
+
+            using SqlConnection connection =
+                new SqlConnection(
+                    @"Data Source=.\SQLEXPRESS;
+              Initial Catalog=QLBH;
+              Integrated Security=True;
+              TrustServerCertificate=True");
+
+            using SqlDataAdapter adapter =
+                new SqlDataAdapter(sql, connection);
+
+            adapter.Fill(dt);
+
+            return dt;
         }
         public bool InsertSanPham(DTOSanPham sp)
         {
             const string sql = @"INSERT INTO SanPham (MaSP, TenSP, DVTinh, DonGia, MaLoai) VALUES (@MaSP, @TenSP, @DVTinh, @DonGia, @MaLoai)";
             using SqlConnection connection = new SqlConnection(@"Data Source=.\sqlexpress;Initial Catalog=QLBH;Integrated Security=True;Trust Server Certificate=True");
             using SqlCommand command = new SqlCommand(sql, connection);
-            
+
             command.Parameters.AddWithValue("@MaSP", sp.MaSP);
             command.Parameters.AddWithValue("@TenSP", sp.TenSP);
             command.Parameters.AddWithValue("@DVTinh", sp.DVTinh);
             command.Parameters.AddWithValue("@DonGia", sp.DonGia);
+            command.Parameters.AddWithValue("@MaLoai", sp.MaLoai);
             command.Parameters.AddWithValue("@MaLoai", sp.MaLoai);
             connection.Open();
             return command.ExecuteNonQuery() > 0;
@@ -69,11 +73,11 @@ namespace QLBH.DAL
         public DataTable SearchSanPham(string tuKhoa)
         {
             const string sql = @"SELECT MaSP, TenSP, DVTinh, DonGia, MaLoai 
-                                FROM SanPham WHERE MaSP LIKE @TuKhoa 
-                                OR TenSP LIKE @TuKhoa 
-                                OR DVTinh LIKE @TuKhoa 
-                                OR MaLoai LIKE @TuKhoa
-                                ORDER BY MaSP";
+                                 FROM SanPham WHERE MaSP LIKE @TuKhoa 
+                                 OR TenSP LIKE @TuKhoa 
+                                 OR DVTinh LIKE @TuKhoa 
+                                 OR MaLoai LIKE @TuKhoa
+                                 ORDER BY MaSP";
             DataTable dataTable = new DataTable();
             using SqlConnection connection = new SqlConnection(@"Data Source=.\sqlexpress;Initial Catalog=QLBH;Integrated Security=True;Trust Server Certificate=True");
             using SqlDataAdapter adapter = new SqlDataAdapter(sql, connection);
@@ -81,5 +85,6 @@ namespace QLBH.DAL
             adapter.Fill(dataTable);
             return dataTable;
         }
+     }
+           
     }
-}

@@ -137,6 +137,14 @@ namespace QLBH.GUI
                 {
                     dgvSanPham.Columns["SoLuongTon"].HeaderText = "Số lượng tồn";
                 }
+                if (dgvSanPham.Columns.Contains("colSoLuongTon"))
+                {
+                    dgvSanPham.Columns["colSoLuongTon"]
+                        .DataPropertyName = "SoLuongTon";
+
+                    dgvSanPham.Columns["colSoLuongTon"]
+                        .HeaderText = "Số lượng tồn";
+                }
                 dgvSanPham.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
 
             }
