@@ -55,22 +55,22 @@ namespace QLBH.BLL
 
         public void LuuHoaDon(DTOHoaDon hoaDon)
         {
-            KiemTraHoaDon(hoaDon);
+            KiemTraHoaDon(hoaDon, false);
             dal.LuuHoaDon(hoaDon);
         }
 
         public void CapNhatHoaDon(DTOHoaDon hoaDon)
         {
-            KiemTraHoaDon(hoaDon);
+            KiemTraHoaDon(hoaDon, true);
             dal.CapNhatHoaDon(hoaDon);
         }
 
-        private static void KiemTraHoaDon(DTOHoaDon hoaDon)
+        private static void KiemTraHoaDon(DTOHoaDon hoaDon, bool capNhat)
         {
             hoaDon.MaHD = hoaDon.MaHD.Trim();
             hoaDon.MaKH = hoaDon.MaKH.Trim();
             hoaDon.MaNV = hoaDon.MaNV.Trim();
-            if (hoaDon.MaHD.Length == 0 || hoaDon.MaHD.Length > 10)
+           /* if (hoaDon.MaHD.Length == 0 || hoaDon.MaHD.Length > 10)
                 throw new ArgumentException("Mã hóa đơn phải có từ 1 đến 10 ký tự.");
             if (hoaDon.MaKH.Length == 0 || hoaDon.MaKH.Length > 10)
                 throw new ArgumentException("Vui lòng chọn khách hàng.");
@@ -79,8 +79,27 @@ namespace QLBH.BLL
             if (hoaDon.NgayHD < new DateTime(1753, 1, 1))
                 throw new ArgumentException("Ngày hóa đơn không hợp lệ.");
             if (hoaDon.ChiTiet.Count == 0)
+                throw new ArgumentException("Hóa đơn phải có ít nhất một dòng sản phẩm.")*/;
+            if (capNhat && (hoaDon.MaHD.Length == 0 || hoaDon.MaHD.Length > 10)) 
+            {
+                throw new ArgumentException("Mã hóa đơn phải có từ 1 đến 10 ký tự.");
+            }
+            if (hoaDon.MaKH.Length == 0 || hoaDon.MaKH.Length > 10)
+            {
+                throw new ArgumentException("Vui lòng chọn khách hàng.");
+            }
+            if (hoaDon.MaNV.Length == 0 || hoaDon.MaNV.Length > 10)
+            {
+                throw new ArgumentException("Vui lòng chọn nhân viên lập hóa đơn.");
+            }
+            if (hoaDon.NgayHD < new DateTime(1753, 1, 1))
+            {
+                throw new ArgumentException("Ngày hóa đơn không hợp lệ.");
+            }
+            if (hoaDon.ChiTiet.Count == 0)
+            {
                 throw new ArgumentException("Hóa đơn phải có ít nhất một dòng sản phẩm.");
-
+            }
             hoaDon.ThanhTien = TinhTongTien(hoaDon.ChiTiet);
         }
     }

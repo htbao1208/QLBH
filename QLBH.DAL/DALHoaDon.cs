@@ -1,4 +1,5 @@
 using System.Data;
+using System.Globalization;
 using Microsoft.Data.SqlClient;
 using QLBH.DTO;
 
@@ -34,7 +35,8 @@ namespace QLBH.DAL
             using var connection = new SqlConnection(conn.ConnectionString);
             connection.Open();
             // Giữ thông tin đầu đơn nhất quán với các dòng chi tiết đang đọc.
-            using var transaction = connection.BeginTransaction(IsolationLevel.RepeatableRead);
+            /* using var transaction = connection.BeginTransaction(IsolationLevel.RepeatableRead);*/
+            using var transaction = connection.BeginTransaction(System.Data.IsolationLevel.Serializable);
             DTOHoaDon? hoaDon = null;
             using (var command = new SqlCommand(@"
                 SELECT MaHD, MaKH, MaNV, NgayHD FROM dbo.HoaDon WHERE MaHD = @MaHD;
@@ -70,14 +72,66 @@ namespace QLBH.DAL
             transaction.Commit();
             return hoaDon;
         }
+        private static string TaoMaHoaDonMoi(SqlConnection connection, SqlTransaction transaction, DateTime ngayHoaDon)
+        {
+            string tienTo = ngayHoaDon.ToString("yy'/'MM'/'", CultureInfo.InvariantCulture);
+            const string sql = @"SELECT ISNULL (MAX(TRY_CONVERT(int, RIGHT(MaHD, 4))), 0) + 1
+                               FROM dbo.HoaDon WITH (UPDLOCK, HOLDLOCK)
+                               WHERE MaHD LIKE @TienTo + '%' AND LEN(MaHD) = 10";
+            using var command = new SqlCommand(sql, connection, transaction);
+            command.Parameters.Add("@TienTo", SqlDbType.VarChar, 6).Value = tienTo;
+            int soThuTu = Convert.ToInt32(command.ExecuteScalar());
+            if (soThuTu > 9999)
+            {
+                throw new InvalidOperationException("Số lượng hóa đơn trong tháng đã vượt quá 9999. Vui lòng liên hệ quản trị viên để xử lý.");
+            }    
+            return tienTo + soThuTu.ToString("D4", CultureInfo.InvariantCulture);
+        }
+        //Kiểm tra tồn kho trước khi lưu hóa đơn
+        private static void KiemTraTonKho(SqlConnection connection, SqlTransaction transaction, IEnumerable<DTOChiTietHoaDon> chiTiet)
+        {
+            const string sql = @"SELECT COALESCE(SUM(CASE
+                WHEN pk.Loai = 'N' THEN CONVERT(bigint, ct.SoLuong)
+                WHEN pk.Loai = 'X' THEN -CONVERT(bigint, ct.SoLuong)
+                ELSE 0 END), 0)
+                FROM dbo.ChiTietPhieuKho ct WITH (UPDLOCK, HOLDLOCK)
+                INNER JOIN dbo.PhieuKho pk ON pk.Id = ct.PhieuId
+                WHERE ct.MaSP = @MaSP";
+            using var command = new SqlCommand(sql, connection, transaction);
+            command.Parameters.Add("@MaSP", SqlDbType.VarChar, 10);
+
+            // Kiểm tra theo cùng thứ tự mã.
+            foreach (var dong in chiTiet.OrderBy(dong => dong.MaSP, StringComparer.OrdinalIgnoreCase))
+            {
+                command.Parameters["@MaSP"].Value = dong.MaSP;
+                long tonKho = Convert.ToInt64(command.ExecuteScalar() ?? 0);
+                if (dong.SoLuong > tonKho)
+                {
+                    throw new InvalidOperationException(
+                        $"Sản phẩm {dong.MaSP} chỉ còn {tonKho} đơn vị, không đủ để bán {dong.SoLuong}. "
+                        + "Vui lòng giảm số lượng hoặc xóa sản phẩm khỏi hóa đơn.");
+                }
+            }
+        }
 
         public void LuuHoaDon(DTOHoaDon hoaDon) => GhiHoaDon(hoaDon, false);
         public void CapNhatHoaDon(DTOHoaDon hoaDon) => GhiHoaDon(hoaDon, true);
 
         private void GhiHoaDon(DTOHoaDon hoaDon, bool capNhat)
         {
+            string maHD = hoaDon.MaHD;
             TrongTransaction((connection, transaction) =>
             {
+                if (capNhat)
+                {
+                    // Trả lượng xuất cũ về tồn kho trong giao dịch trước khi kiểm tra số lượng mới.
+                    XoaChiTietKho(connection, transaction, maHD);
+                }
+
+                KiemTraTonKho(connection, transaction, hoaDon.ChiTiet);
+                if (!capNhat)
+                    maHD = TaoMaHoaDonMoi(connection, transaction, hoaDon.NgayHD);
+
                 string sql = capNhat
                     ? @"UPDATE dbo.HoaDon SET MaKH = @MaKH, MaNV = @MaNV,
                         NgayHD = @NgayHD, ThanhTien = @ThanhTien WHERE MaHD = @MaHD"
@@ -85,7 +139,7 @@ namespace QLBH.DAL
                         VALUES (@MaHD, @MaKH, @MaNV, @NgayHD, NULL, @ThanhTien)";
                 using (var command = new SqlCommand(sql, connection, transaction))
                 {
-                    command.Parameters.Add("@MaHD", SqlDbType.VarChar, 10).Value = hoaDon.MaHD;
+                    command.Parameters.Add("@MaHD", SqlDbType.VarChar, 10).Value = maHD;
                     command.Parameters.Add("@MaKH", SqlDbType.VarChar, 10).Value = hoaDon.MaKH;
                     command.Parameters.Add("@MaNV", SqlDbType.VarChar, 10).Value = hoaDon.MaNV;
                     command.Parameters.Add("@NgayHD", SqlDbType.DateTime).Value = hoaDon.NgayHD;
@@ -95,12 +149,12 @@ namespace QLBH.DAL
                 }
 
                 if (capNhat)
-                    XoaChiTiet(connection, transaction, hoaDon.MaHD);
+                    XoaChiTiet(connection, transaction, maHD);
 
                 using var detailCommand = new SqlCommand(@"
                     INSERT INTO dbo.ChiTietHoaDon (MaHD, MaSP, SoLuong, GiaBan)
                     VALUES (@MaHD, @MaSP, @SoLuong, @GiaBan)", connection, transaction);
-                detailCommand.Parameters.Add("@MaHD", SqlDbType.VarChar, 10).Value = hoaDon.MaHD;
+                detailCommand.Parameters.Add("@MaHD", SqlDbType.VarChar, 10).Value = maHD;
                 detailCommand.Parameters.Add("@MaSP", SqlDbType.VarChar, 10);
                 detailCommand.Parameters.Add("@SoLuong", SqlDbType.Int);
                 detailCommand.Parameters.Add("@GiaBan", SqlDbType.Int);
@@ -111,7 +165,42 @@ namespace QLBH.DAL
                     detailCommand.Parameters["@GiaBan"].Value = dong.GiaBan;
                     detailCommand.ExecuteNonQuery();
                 }
+                //Tạp phiếu kho xuất theo hóa đơn
+                int phieuId;
+                using (var khoCommand = new SqlCommand(@"INSERT INTO dbo.PhieuKho
+                                                               (Loai, Ngay, MaHD, MaNV, GhiChu)
+                                                      VALUES
+                                                               ('X', @Ngay, @MaHD, @MaNV, @GhiChu);
+                                                      SELECT CAST(SCOPE_IDENTITY() AS INT)", connection, transaction))
+                {
+                    khoCommand.Parameters.Add("@Ngay", SqlDbType.DateTime2).Value = hoaDon.NgayHD;
+                    khoCommand.Parameters.Add("@MaHD", SqlDbType.VarChar, 10).Value = maHD;
+                    khoCommand.Parameters.Add("@MaNV", SqlDbType.VarChar, 10).Value = hoaDon.MaNV;
+                    //khoCommand.Parameters.Add("@Loai", SqlDbType.Int).Value = 1; // Giả sử 1 đại diện cho loại phiếu kho
+                    khoCommand.Parameters.Add("@GhiChu", SqlDbType.NVarChar, 200).Value = "Xuất theo hóa đơn";
+                    phieuId = (int)khoCommand.ExecuteScalar();
+                }
+                //Tạo chi tiết phiếu xuất kho
+                using (var chiTietKhoCommand = new SqlCommand(@"INSERT INTO dbo.ChiTietPhieuKho 
+                                                                       (PhieuId, MaSP, SoLuong, DonGia) 
+                                                                SELECT @PhieuId, MaSP, SoLuong, GiaBan
+                                                                FROM dbo.ChiTietHoaDon
+                                                                WHERE MaHD = @MaHD", connection, transaction))
+                {
+                    chiTietKhoCommand.Parameters.Add("@PhieuId", SqlDbType.Int).Value = phieuId;
+                    chiTietKhoCommand.Parameters.Add("@MaHD", SqlDbType.VarChar, 10).Value = maHD;
+                    chiTietKhoCommand.ExecuteNonQuery();
+                }
             });
+            hoaDon.MaHD = maHD;
+        }
+        private static void XoaChiTietKho(SqlConnection connection, SqlTransaction transaction, string maHD)
+        {
+            using var command = new SqlCommand(@"
+                DELETE ct FROM dbo.ChiTietPhieuKho ct INNER JOIN dbo.PhieuKho pk ON pk.Id = ct.PhieuId WHERE pk.MaHD = @MaHD;
+                DELETE FROM dbo.PhieuKho WHERE MaHD = @MaHD; ", connection, transaction);
+            command.Parameters.Add("@MaHD", SqlDbType.VarChar, 10).Value = maHD;
+            command.ExecuteNonQuery();
         }
 
         private static void XoaChiTiet(SqlConnection connection, SqlTransaction transaction, string maHD)
@@ -157,7 +246,12 @@ namespace QLBH.DAL
                 if (loiLuu is SqlException sqlException)
                 {
                     if (sqlException.Number == 2601 || sqlException.Number == 2627)
-                        throw new InvalidOperationException("Mã hóa đơn đã tồn tại hoặc chi tiết bị trùng. Vui lòng kiểm tra lại.", loiLuu);
+                    {
+                        throw new InvalidOperationException(
+                            $"Lỗi SQL {sqlException.Number}: "
+                            + sqlException.Message,
+                            loiLuu);
+                    }
                     if (sqlException.Number == 547)
                         throw new InvalidOperationException("Dữ liệu đang được tham chiếu hoặc khách hàng, nhân viên, sản phẩm không còn tồn tại. Vui lòng tải lại dữ liệu.", loiLuu);
                 }

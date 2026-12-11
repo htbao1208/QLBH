@@ -188,8 +188,11 @@ namespace QLBH.GUI
             txtMaHD.Location = new Point(114, 9);
             txtMaHD.MaxLength = 10;
             txtMaHD.Name = "txtMaHD";
+            txtMaHD.PlaceholderText = "Tự sinh khi lưu";
+            txtMaHD.ReadOnly = true;
             txtMaHD.Size = new Size(361, 30);
             txtMaHD.TabIndex = 0;
+            txtMaHD.TabStop = false;
             // 
             // lblNgayHD
             // 

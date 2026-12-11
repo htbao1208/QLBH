@@ -170,7 +170,6 @@ namespace QLBH.GUI
         private void CapNhatTrangThaiNut()
         {
             bool dangSua = maHDDangChon.Length > 0;
-            txtMaHD.ReadOnly = dangSua;
             btnLuu.Enabled = duLieuDaSanSang && !dangSua;
             btnCapNhat.Enabled = duLieuDaSanSang && dangSua;
             btnXoaHoaDon.Enabled = duLieuDaSanSang && dangSua;
@@ -192,14 +191,14 @@ namespace QLBH.GUI
             dtpNgayHD.Value = DateTime.Today;
             HienThiTongTien(0);
             CapNhatTrangThaiNut();
-            txtMaHD.Focus();
+            cboKhachHang.Focus();
         }
 
         private void btnLamTrong_Click(object? sender, EventArgs e) => LamTrongForm();
 
         private DTOHoaDon LayDuLieuTuForm() => new()
         {
-            MaHD = txtMaHD.Text.Trim(),
+            MaHD = maHDDangChon,
             MaKH = cboKhachHang.SelectedValue?.ToString() ?? string.Empty,
             MaNV = cboNhanVien.SelectedValue?.ToString() ?? string.Empty,
             NgayHD = dtpNgayHD.Value.Date,
@@ -253,7 +252,6 @@ namespace QLBH.GUI
         {
             if (maHDDangChon.Length == 0 || !ValidateChildren() || !dgvChiTiet.EndEdit()) return;
             var hoaDon = LayDuLieuTuForm();
-            hoaDon.MaHD = maHDDangChon;
             btnCapNhat.Enabled = false;
             try
             {
@@ -325,7 +323,7 @@ namespace QLBH.GUI
         {
             if (e.RowIndex < 0) return;
             dgvChiTiet.Rows[e.RowIndex].ErrorText = string.Empty;
-            // Thành tiền là thuộc tính tính toán từ số lượng và giá bán.
+            // Thành tiền
             dgvChiTiet.InvalidateRow(e.RowIndex);
             HienThiTongTien(BLLHoaDon.TinhTongTien(chiTiet));
         }
