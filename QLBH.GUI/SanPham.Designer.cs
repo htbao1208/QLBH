@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             cboMaLoaiSP = new ComboBox();
             lbMaLoai = new Label();
             lbMaSP = new Label();
@@ -49,7 +48,6 @@
             btnInsert = new Button();
             btnReset = new Button();
             dgvSanPham = new DataGridView();
-            colSoLuongTon = new DataGridViewTextBoxColumn();
             label1 = new Label();
             ((System.ComponentModel.ISupportInitialize)nudDonGia).BeginInit();
             groupBox1.SuspendLayout();
@@ -258,7 +256,6 @@
             // dgvSanPham
             // 
             dgvSanPham.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvSanPham.Columns.AddRange(new DataGridViewColumn[] { colSoLuongTon });
             dgvSanPham.Location = new Point(12, 279);
             dgvSanPham.Name = "dgvSanPham";
             dgvSanPham.RowHeadersWidth = 51;
@@ -266,19 +263,6 @@
             dgvSanPham.TabIndex = 11;
             dgvSanPham.CellClick += dgvSanPham_CellClick_1;
             dgvSanPham.CellContentClick += dgvSanPham_CellContentClick;
-            dgvSanPham.DataBindingComplete += dgvSanPham_DataBindingComplete;
-            // 
-            // colSoLuongTon
-            // 
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle1.NullValue = "—";
-            colSoLuongTon.DefaultCellStyle = dataGridViewCellStyle1;
-            colSoLuongTon.HeaderText = "Số lượng tồn";
-            colSoLuongTon.MinimumWidth = 110;
-            colSoLuongTon.Name = "colSoLuongTon";
-            colSoLuongTon.ReadOnly = true;
-            colSoLuongTon.SortMode = DataGridViewColumnSortMode.NotSortable;
-            colSoLuongTon.Width = 125;
             // 
             // label1
             // 
@@ -338,7 +322,6 @@
         private Button btnUpdate;
         private Button btnInsert;
         private DataGridView dgvSanPham;
-        private DataGridViewTextBoxColumn colSoLuongTon;
         private Button btnLoad;
         private Label label1;
         private Button btnLSNhapXuat;

@@ -12,8 +12,11 @@ namespace QLBH.DAL
         public DataTable loadSanPham()
         {
             const string sql = @" SELECT sp.MaSP, sp.TenSP, sp.DVTinh, sp.DonGia, sp.MaLoai,
+                                COALESCE(NULLIF(loai.TenLoai, N''), sp.MaLoai) AS TenLoai,
                                 COALESCE(t.TonKho, 0) AS SoLuongTon
-                                FROM dbo.SanPham sp LEFT JOIN dbo.vw_TonKho t ON t.MaSP = sp.MaSP
+                                FROM dbo.SanPham sp
+                                LEFT JOIN dbo.LoaiSanPham loai ON loai.MaLoai = sp.MaLoai
+                                LEFT JOIN dbo.vw_TonKho t ON t.MaSP = sp.MaSP
                                 ORDER BY sp.MaSP;";
 
             DataTable dt = new DataTable();
@@ -72,12 +75,17 @@ namespace QLBH.DAL
         }
         public DataTable SearchSanPham(string tuKhoa)
         {
-            const string sql = @"SELECT MaSP, TenSP, DVTinh, DonGia, MaLoai 
-                                 FROM SanPham WHERE MaSP LIKE @TuKhoa 
-                                 OR TenSP LIKE @TuKhoa 
-                                 OR DVTinh LIKE @TuKhoa 
-                                 OR MaLoai LIKE @TuKhoa
-                                 ORDER BY MaSP";
+            const string sql = @"SELECT sp.MaSP, sp.TenSP, sp.DVTinh, sp.DonGia, sp.MaLoai,
+                                        COALESCE(NULLIF(loai.TenLoai, N''), sp.MaLoai) AS TenLoai,
+                                        COALESCE(t.TonKho, 0) AS SoLuongTon
+                                 FROM dbo.SanPham sp
+                                 LEFT JOIN dbo.LoaiSanPham loai ON loai.MaLoai = sp.MaLoai
+                                 LEFT JOIN dbo.vw_TonKho t ON t.MaSP = sp.MaSP
+                                 WHERE sp.MaSP LIKE @TuKhoa
+                                    OR sp.TenSP LIKE @TuKhoa
+                                    OR sp.DVTinh LIKE @TuKhoa
+                                    OR sp.MaLoai LIKE @TuKhoa
+                                 ORDER BY sp.MaSP";
             DataTable dataTable = new DataTable();
             using SqlConnection connection = new SqlConnection(@"Data Source=.\sqlexpress;Initial Catalog=QLBH;Integrated Security=True;Trust Server Certificate=True");
             using SqlDataAdapter adapter = new SqlDataAdapter(sql, connection);

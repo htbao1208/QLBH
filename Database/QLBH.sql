@@ -95,11 +95,20 @@ BEGIN TRY
             TenCuaHang nvarchar(100) NOT NULL,
             DiaChi nvarchar(150) NOT NULL,
             DienThoai varchar(20) NOT NULL,
-            CanhBaoTon int NOT NULL CONSTRAINT CK_ThietLap_CanhBao CHECK (CanhBaoTon >= 0)
+            CanhBaoTon int NOT NULL CONSTRAINT CK_ThietLap_CanhBao CHECK (CanhBaoTon >= 0),
+            Logo varbinary(max) NULL,
+            TenTepLogo nvarchar(255) NULL
         );
 
         INSERT dbo.ThietLap (Id, TenCuaHang, DiaChi, DienThoai, CanhBaoTon)
             VALUES (1, N'Toybox', N'', '', 5);
+    END
+    ELSE
+    BEGIN
+        IF COL_LENGTH(N'dbo.ThietLap', N'Logo') IS NULL
+            ALTER TABLE dbo.ThietLap ADD Logo varbinary(max) NULL;
+        IF COL_LENGTH(N'dbo.ThietLap', N'TenTepLogo') IS NULL
+            ALTER TABLE dbo.ThietLap ADD TenTepLogo nvarchar(255) NULL;
     END;
 
     IF OBJECT_ID(N'dbo.TaiKhoan', N'U') IS NULL

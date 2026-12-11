@@ -578,6 +578,7 @@ namespace QLBH.GUI
             Font = new Font("Segoe UI", 10F);
             Name = "frmHoaDon";
             Text = "Hóa đơn";
+            WindowState = FormWindowState.Maximized;
             Load += frmHoaDon_Load;
             layout.ResumeLayout(false);
             danhSach.ResumeLayout(false);

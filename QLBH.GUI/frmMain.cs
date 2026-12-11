@@ -5,23 +5,62 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using Microsoft.Data.SqlClient;
+using QLBH.BLL;
 
 namespace QLBH.GUI
 {
     public partial class frmMain : Form
     {
-        public frmMain(string taiKhoan)
+        private readonly BLLThietLap bllThietLap;
+        private readonly Image? logoMacDinh;
+        private Image? logoRieng;
+        private byte[]? duLieuLogo;
+        private int phienBanLogo;
+        private bool dangDocLogo;
+        private readonly System.Windows.Forms.Timer dongHoLogo = new System.Windows.Forms.Timer { Interval = 15000 };
+
+        public frmMain(string taiKhoan) : this(taiKhoan, new BLLThietLap())
+        {
+        }
+
+        internal frmMain(string taiKhoan, BLLThietLap bllThietLap)
         {
             InitializeComponent();
+            this.bllThietLap = bllThietLap;
+            logoMacDinh = picLogo.Image;
+            dongHoLogo.Tick += DongHoLogo_Tick;
+            Shown += frmMain_TaiLogo;
+            Disposed += (_, _) =>
+            {
+                dongHoLogo.Dispose();
+                logoRieng?.Dispose();
+            };
             lblNguoiDung.Text = "Xin chào: " + taiKhoan;
 
-            btnSanPham.Click += btnSanPham_Click;
             Shown += btnDashboard_Click;
         }
 
         private Form? formDangMo;
-        private void MoFormCon(Form formCon)
+        private bool ChoPhepRoiThietLap()
         {
+            return formDangMo is not frmThietLap { IsDisposed: false } thietLap
+                || thietLap.XacNhanRoiKhoi();
+        }
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            if (e.CloseReason == CloseReason.UserClosing && !e.Cancel && !ChoPhepRoiThietLap())
+                e.Cancel = true;
+            base.OnFormClosing(e);
+        }
+
+        private void MoFormCon(Func<Form> taoForm)
+        {
+            if (!ChoPhepRoiThietLap())
+                return;
+
+            Form formCon = taoForm();
             if (formDangMo != null)
             {
                 formDangMo.Close();
@@ -40,37 +79,102 @@ namespace QLBH.GUI
         }
         private void btnNhanVien_Click(object? sender, EventArgs e)
         {
-            MoFormCon(new frmNhanVien());
+            MoFormCon(() => new frmNhanVien());
         }
 
         private void btnTaiKhoan_Click(object? sender, EventArgs e)
         {
             /*using var form = new frmTaiKhoan();
             form.ShowDialog(this);*/
-            MoFormCon(new frmTaiKhoan());
+            MoFormCon(() => new frmTaiKhoan());
+        }
+
+        private void btnThietLap_Click(object? sender, EventArgs e)
+        {
+            if (formDangMo is frmThietLap { IsDisposed: false })
+                return;
+
+            MoFormCon(() =>
+            {
+                var form = new frmThietLap(bllThietLap);
+                form.LogoDaLuu += logo =>
+                {
+                    phienBanLogo++;
+                    HienThiLogo(logo);
+                };
+                return form;
+            });
+        }
+
+        private async void frmMain_TaiLogo(object? sender, EventArgs e)
+        {
+            dongHoLogo.Start();
+            await TaiLogoChungAsync();
+        }
+
+        private async void DongHoLogo_Tick(object? sender, EventArgs e)
+        {
+            await TaiLogoChungAsync();
+        }
+
+        private async Task TaiLogoChungAsync()
+        {
+            if (dangDocLogo || IsDisposed || Disposing)
+                return;
+
+            dangDocLogo = true;
+            int phienBanKhiDoc = phienBanLogo;
+            try
+            {
+                byte[]? logoMoi = await bllThietLap.LayLogoAsync();
+                if (!IsDisposed && !Disposing && phienBanKhiDoc == phienBanLogo)
+                    HienThiLogo(logoMoi);
+            }
+            catch (SqlException)
+            {
+                // Giữ logo đang hiển thị nếu mất kết nối hoặc máy chủ chưa được cập nhật.
+            }
+            finally
+            {
+                dangDocLogo = false;
+            }
+        }
+
+        private void HienThiLogo(byte[]? logoMoi)
+        {
+            if (IsDisposed || Disposing)
+                return;
+            if (duLieuLogo == null ? logoMoi == null : logoMoi != null && duLieuLogo.AsSpan().SequenceEqual(logoMoi))
+                return;
+
+            Image? anhMoi = LogoCuaHang.TaoAnh(logoMoi);
+            picLogo.Image = anhMoi ?? logoMacDinh;
+            logoRieng?.Dispose();
+            logoRieng = anhMoi;
+            duLieuLogo = logoMoi;
         }
 
         private void btnDashboard_Click(object? sender, EventArgs e)
         {
-            MoFormCon(new frmDashboard());
+            MoFormCon(() => new frmDashboard());
         }
         private void btnSanPham_Click(object sender, EventArgs e)
         {
-            MoFormCon(new frmSanPham());
+            MoFormCon(() => new frmSanPham());
         }
 
         private void btnLoaiSanPham_Click(object sender, EventArgs e)
         {
-            MoFormCon(new frmLoaiSanPham());
+            MoFormCon(() => new frmLoaiSanPham());
         }
         private void btnKhachHang_Click(object sender, EventArgs e)
         {
            
-            MoFormCon(new frmKhachHang());
+            MoFormCon(() => new frmKhachHang());
         }
         private void btnHoaDon_Click(object sender, EventArgs e)
         {
-            MoFormCon(new frmHoaDon());
+            MoFormCon(() => new frmHoaDon());
         }
 
         private void btnHoaDon_Click_1(object sender, EventArgs e)
@@ -86,7 +190,7 @@ namespace QLBH.GUI
         private void btnDangXuat_Click(object sender, EventArgs e)
         {
             DialogResult ketQua = MessageBox.Show("Bạn có chắc chắn muốn đăng xuất không?", "Xác nhận đăng xuất", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if (ketQua == DialogResult.No)
+            if (ketQua != DialogResult.Yes || !ChoPhepRoiThietLap())
             {
                 return;
             }

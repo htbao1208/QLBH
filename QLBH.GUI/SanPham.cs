@@ -1,5 +1,6 @@
 using QLBH.BLL;
 using QLBH.DTO;
+using System.Data;
 
 namespace QLBH.GUI
 {
@@ -127,7 +128,7 @@ namespace QLBH.GUI
             try
             {
                 BLLSanPham bLLSanPham = new BLLSanPham();
-                dgvSanPham.DataSource = bLLSanPham.loadSanPham();
+                GanDuLieuSanPham(bLLSanPham.loadSanPham());
                 dgvSanPham.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
                 dgvSanPham.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
                 dgvSanPham.MultiSelect = false;
@@ -149,22 +150,6 @@ namespace QLBH.GUI
                 {
                     dgvSanPham.Columns["DonGia"].HeaderText = "Đơn giá";
                 }
-                if (dgvSanPham.Columns.Contains("MaLoai"))
-                {
-                    dgvSanPham.Columns["MaLoai"].HeaderText = "Mã loại";
-                }
-                if (dgvSanPham.Columns.Contains("SoLuongTon"))
-                {
-                    dgvSanPham.Columns["SoLuongTon"].HeaderText = "Số lượng tồn";
-                }
-                if (dgvSanPham.Columns.Contains("colSoLuongTon"))
-                {
-                    dgvSanPham.Columns["colSoLuongTon"]
-                        .DataPropertyName = "SoLuongTon";
-
-                    dgvSanPham.Columns["colSoLuongTon"]
-                        .HeaderText = "Số lượng tồn";
-                }
                 dgvSanPham.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
 
             }
@@ -174,15 +159,24 @@ namespace QLBH.GUI
             }
         }
 
-        private void dgvSanPham_DataBindingComplete(object? sender, DataGridViewBindingCompleteEventArgs e)
+        private void GanDuLieuSanPham(DataTable danhSach)
         {
-            colSoLuongTon.DisplayIndex = dgvSanPham.Columns.Count - 1;
+            dgvSanPham.DataSource = danhSach;
+            dgvSanPham.Columns["MaLoai"]!.Visible = false;
+            dgvSanPham.Columns["TenLoai"]!.HeaderText = "Mã loại";
+
+            DataGridViewColumn cotSoLuongTon = dgvSanPham.Columns["SoLuongTon"]!;
+            cotSoLuongTon.HeaderText = "Số lượng tồn";
+            cotSoLuongTon.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+            cotSoLuongTon.DefaultCellStyle.NullValue = "—";
+            cotSoLuongTon.MinimumWidth = 110;
+            cotSoLuongTon.SortMode = DataGridViewColumnSortMode.NotSortable;
         }
 
         private void btnLoad_Click(object sender, EventArgs e)
         {
             BLLSanPham bLLSanPham = new BLLSanPham();
-            dgvSanPham.DataSource = bLLSanPham.loadSanPham();
+            GanDuLieuSanPham(bLLSanPham.loadSanPham());
         }
 
 
@@ -337,7 +331,7 @@ namespace QLBH.GUI
             }
             try
             {
-                dgvSanPham.DataSource = bllSanPham.SearchSanPham(tuKhoa);
+                GanDuLieuSanPham(bllSanPham.SearchSanPham(tuKhoa));
 
             }
             catch (Exception ex)
