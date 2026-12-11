@@ -43,6 +43,12 @@ namespace QLBH.GUI
             MoFormCon(new frmNhanVien());
         }
 
+        private void btnTaiKhoan_Click(object? sender, EventArgs e)
+        {
+            using var form = new frmTaiKhoan();
+            form.ShowDialog(this);
+        }
+
         private void btnDashboard_Click(object? sender, EventArgs e)
         {
             MoFormCon(new frmDashboard());
