@@ -33,6 +33,7 @@
             lblNguoiDung = new Label();
             lblTenCuaHang = new Label();
             pnlMenu = new Panel();
+            btnNhanVien = new Button();
             btnThietLap = new Button();
             btnNhapXuat = new Button();
             btnDangXuat = new Button();
@@ -87,6 +88,7 @@
             // pnlMenu
             // 
             pnlMenu.BackColor = Color.FromArgb(31, 41, 55);
+            pnlMenu.Controls.Add(btnNhanVien);
             pnlMenu.Controls.Add(btnThietLap);
             pnlMenu.Controls.Add(btnNhapXuat);
             pnlMenu.Controls.Add(btnDangXuat);
@@ -240,6 +242,24 @@
             button1.UseVisualStyleBackColor = false;
             button1.Click += btnDashboard_Click;
             // 
+            // btnNhanVien
+            // 
+            btnNhanVien.FlatStyle = FlatStyle.Popup;
+            btnNhanVien.Font = new Font("Microsoft Sans Serif", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnNhanVien.ForeColor = Color.White;
+            btnNhanVien.Image = (Image)resources.GetObject("btnKhachHang.Image");
+            btnNhanVien.ImageAlign = ContentAlignment.MiddleLeft;
+            btnNhanVien.Location = new Point(0, 410);
+            btnNhanVien.Margin = new Padding(2, 3, 2, 3);
+            btnNhanVien.Name = "btnNhanVien";
+            btnNhanVien.Size = new Size(188, 61);
+            btnNhanVien.TabIndex = 8;
+            btnNhanVien.Text = "Nhân Viên";
+            btnNhanVien.TextAlign = ContentAlignment.MiddleLeft;
+            btnNhanVien.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnNhanVien.UseVisualStyleBackColor = true;
+            btnNhanVien.Click += btnNhanVien_Click;
+            // 
             // pnlContent
             // 
             pnlContent.AllowDrop = true;
@@ -285,6 +305,7 @@
         private Button btnHoaDon;
         private Label lblTenCuaHang;
         private Panel pnlContent;
+        private Button btnNhanVien;
         private Button btnThietLap;
         private Button btnNhapXuat;
     }

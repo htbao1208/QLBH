@@ -38,6 +38,11 @@ namespace QLBH.GUI
 
             formCon.Show();
         }
+        private void btnNhanVien_Click(object? sender, EventArgs e)
+        {
+            MoFormCon(new frmNhanVien());
+        }
+
         private void btnDashboard_Click(object? sender, EventArgs e)
         {
             MoFormCon(new frmDashboard());
