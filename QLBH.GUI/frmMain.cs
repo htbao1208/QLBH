@@ -16,6 +16,7 @@ namespace QLBH.GUI
             lblNguoiDung.Text = "Xin chào: " + taiKhoan;
 
             btnSanPham.Click += btnSanPham_Click;
+            Shown += btnDashboard_Click;
         }
 
         private Form? formDangMo;
@@ -37,9 +38,9 @@ namespace QLBH.GUI
 
             formCon.Show();
         }
-        private void btnDashboard_Click(object sender, EventArgs e)
+        private void btnDashboard_Click(object? sender, EventArgs e)
         {
-            MoFormCon(new frmOverview());
+            MoFormCon(new frmDashboard());
         }
         private void btnSanPham_Click(object sender, EventArgs e)
         {

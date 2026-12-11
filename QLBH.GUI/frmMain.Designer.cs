@@ -42,11 +42,8 @@
             btnSanPham = new Button();
             button1 = new Button();
             pnlContent = new Panel();
-            pictureBox1 = new PictureBox();
             pnlHeader.SuspendLayout();
             pnlMenu.SuspendLayout();
-            pnlContent.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // pnlHeader
@@ -247,7 +244,6 @@
             // 
             pnlContent.AllowDrop = true;
             pnlContent.BackColor = Color.FromArgb(243, 244, 246);
-            pnlContent.Controls.Add(pictureBox1);
             pnlContent.ForeColor = SystemColors.ControlText;
             pnlContent.Location = new Point(195, 61);
             pnlContent.Margin = new Padding(2, 3, 2, 3);
@@ -255,17 +251,6 @@
             pnlContent.Size = new Size(999, 636);
             pnlContent.TabIndex = 2;
             pnlContent.Paint += pnlContent_Paint;
-            // 
-            // pictureBox1
-            // 
-            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(-36, 22);
-            pictureBox1.Margin = new Padding(4, 3, 4, 3);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(1020, 567);
-            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox1.TabIndex = 0;
-            pictureBox1.TabStop = false;
             // 
             // frmMain
             // 
@@ -284,8 +269,6 @@
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
             pnlMenu.ResumeLayout(false);
-            pnlContent.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
 
@@ -302,7 +285,6 @@
         private Button btnHoaDon;
         private Label lblTenCuaHang;
         private Panel pnlContent;
-        private PictureBox pictureBox1;
         private Button btnThietLap;
         private Button btnNhapXuat;
     }
