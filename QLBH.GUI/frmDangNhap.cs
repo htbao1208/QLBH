@@ -5,11 +5,15 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using Microsoft.Data.SqlClient;
+using QLBH.BLL;
 
 namespace QLBH.GUI
 {
     public partial class frmDangNhap : Form
     {
+        private readonly BLLTaiKhoan bllTaiKhoan = new BLLTaiKhoan();
+
         public frmDangNhap()
         {
             InitializeComponent();
@@ -20,24 +24,33 @@ namespace QLBH.GUI
 
         }
 
-        private void btnDangnhap_Click(object sender, EventArgs e)
+        private void btnDangnhap_Click(object? sender, EventArgs e)
         {
-            string taiKhoan = txtTaikhoan.Text.Trim();
-            string matKhau = txtMatkhau.Text.Trim();
-
-            if (!string.IsNullOrEmpty(taiKhoan) && !string.IsNullOrEmpty(matKhau))
+            string? tenDaXacThuc;
+            try
             {
-                MessageBox.Show("Đăng nhập thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                frmMain mainForm = new frmMain(taiKhoan);
-                this.Hide();
-                mainForm.ShowDialog();
-                this.Close();
+                tenDaXacThuc = bllTaiKhoan.DangNhap(txtTaikhoan.Text, txtMatkhau.Text);
             }
-            else
+            catch (SqlException)
             {
-                MessageBox.Show("Tài khoản hoặc mật khẩu không đúng!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(this, "Không thể kiểm tra tài khoản. Vui lòng kiểm tra kết nối SQL Server và thử lại.",
+                    "Đăng nhập", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
+
+            txtMatkhau.Clear();
+            if (tenDaXacThuc == null)
+            {
+                MessageBox.Show(this, "Tên đăng nhập hoặc mật khẩu không đúng, hoặc tài khoản chưa thể đăng nhập.",
+                    "Đăng nhập", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtMatkhau.Focus();
+                return;
+            }
+
+            using var mainForm = new frmMain(tenDaXacThuc);
+            Hide();
+            mainForm.ShowDialog();
+            Close();
         }
 
         private void ckbHienThiMatKhau_CheckedChanged(object sender, EventArgs e)

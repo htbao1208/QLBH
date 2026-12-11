@@ -65,7 +65,7 @@
             lblNguoiDung.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblNguoiDung.AutoSize = true;
             lblNguoiDung.ForeColor = Color.Black;
-            lblNguoiDung.Location = new Point(1062, 22);
+            lblNguoiDung.Location = new Point(1047, 22);
             lblNguoiDung.Margin = new Padding(2, 0, 2, 0);
             lblNguoiDung.Name = "lblNguoiDung";
             lblNguoiDung.Size = new Size(116, 19);
@@ -104,6 +104,42 @@
             pnlMenu.Name = "pnlMenu";
             pnlMenu.Size = new Size(188, 636);
             pnlMenu.TabIndex = 1;
+            // 
+            // btnNhanVien
+            // 
+            btnNhanVien.FlatStyle = FlatStyle.Popup;
+            btnNhanVien.Font = new Font("Microsoft Sans Serif", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnNhanVien.ForeColor = Color.White;
+            btnNhanVien.Image = (Image)resources.GetObject("btnNhanVien.Image");
+            btnNhanVien.ImageAlign = ContentAlignment.MiddleLeft;
+            btnNhanVien.Location = new Point(0, 291);
+            btnNhanVien.Margin = new Padding(2, 3, 2, 3);
+            btnNhanVien.Name = "btnNhanVien";
+            btnNhanVien.Size = new Size(188, 61);
+            btnNhanVien.TabIndex = 5;
+            btnNhanVien.Text = "Nhân Viên";
+            btnNhanVien.TextAlign = ContentAlignment.MiddleLeft;
+            btnNhanVien.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnNhanVien.UseVisualStyleBackColor = true;
+            btnNhanVien.Click += btnNhanVien_Click;
+            // 
+            // btnTaiKhoan
+            // 
+            btnTaiKhoan.FlatStyle = FlatStyle.Popup;
+            btnTaiKhoan.Font = new Font("Microsoft Sans Serif", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnTaiKhoan.ForeColor = Color.White;
+            btnTaiKhoan.Image = (Image)resources.GetObject("btnTaiKhoan.Image");
+            btnTaiKhoan.ImageAlign = ContentAlignment.MiddleLeft;
+            btnTaiKhoan.Location = new Point(0, 352);
+            btnTaiKhoan.Margin = new Padding(2, 3, 2, 3);
+            btnTaiKhoan.Name = "btnTaiKhoan";
+            btnTaiKhoan.Size = new Size(188, 61);
+            btnTaiKhoan.TabIndex = 6;
+            btnTaiKhoan.Text = "Tài khoản";
+            btnTaiKhoan.TextAlign = ContentAlignment.MiddleLeft;
+            btnTaiKhoan.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnTaiKhoan.UseVisualStyleBackColor = true;
+            btnTaiKhoan.Click += btnTaiKhoan_Click;
             // 
             // btnThietLap
             // 
@@ -243,42 +279,6 @@
             button1.TextImageRelation = TextImageRelation.ImageBeforeText;
             button1.UseVisualStyleBackColor = false;
             button1.Click += btnDashboard_Click;
-            // 
-            // btnNhanVien
-            // 
-            btnNhanVien.FlatStyle = FlatStyle.Popup;
-            btnNhanVien.Font = new Font("Microsoft Sans Serif", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnNhanVien.ForeColor = Color.White;
-            btnNhanVien.Image = (Image)resources.GetObject("btnKhachHang.Image");
-            btnNhanVien.ImageAlign = ContentAlignment.MiddleLeft;
-            btnNhanVien.Location = new Point(0, 291);
-            btnNhanVien.Margin = new Padding(2, 3, 2, 3);
-            btnNhanVien.Name = "btnNhanVien";
-            btnNhanVien.Size = new Size(188, 61);
-            btnNhanVien.TabIndex = 5;
-            btnNhanVien.Text = "Nhân Viên";
-            btnNhanVien.TextAlign = ContentAlignment.MiddleLeft;
-            btnNhanVien.TextImageRelation = TextImageRelation.ImageBeforeText;
-            btnNhanVien.UseVisualStyleBackColor = true;
-            btnNhanVien.Click += btnNhanVien_Click;
-            // 
-            // btnTaiKhoan
-            // 
-            btnTaiKhoan.FlatStyle = FlatStyle.Popup;
-            btnTaiKhoan.Font = new Font("Microsoft Sans Serif", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnTaiKhoan.ForeColor = Color.White;
-            btnTaiKhoan.Image = (Image)resources.GetObject("btnKhachHang.Image");
-            btnTaiKhoan.ImageAlign = ContentAlignment.MiddleLeft;
-            btnTaiKhoan.Location = new Point(0, 352);
-            btnTaiKhoan.Margin = new Padding(2, 3, 2, 3);
-            btnTaiKhoan.Name = "btnTaiKhoan";
-            btnTaiKhoan.Size = new Size(188, 61);
-            btnTaiKhoan.TabIndex = 6;
-            btnTaiKhoan.Text = "Tài khoản";
-            btnTaiKhoan.TextAlign = ContentAlignment.MiddleLeft;
-            btnTaiKhoan.TextImageRelation = TextImageRelation.ImageBeforeText;
-            btnTaiKhoan.UseVisualStyleBackColor = true;
-            btnTaiKhoan.Click += btnTaiKhoan_Click;
             // 
             // pnlContent
             // 

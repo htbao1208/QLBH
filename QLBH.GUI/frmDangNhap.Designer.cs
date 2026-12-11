@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmDangNhap));
             lbTaikhoan = new Label();
             lbMatkhau = new Label();
             txtTaikhoan = new TextBox();
@@ -65,20 +66,20 @@
             // txtTaikhoan
             // 
             txtTaikhoan.Font = new Font("SF Pro Text", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtTaikhoan.Location = new Point(127, 79);
+            txtTaikhoan.Location = new Point(144, 79);
             txtTaikhoan.Margin = new Padding(4, 3, 4, 3);
             txtTaikhoan.Name = "txtTaikhoan";
-            txtTaikhoan.Size = new Size(420, 29);
+            txtTaikhoan.Size = new Size(403, 29);
             txtTaikhoan.TabIndex = 2;
             // 
             // txtMatkhau
             // 
             txtMatkhau.Font = new Font("SF Pro Text", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtMatkhau.Location = new Point(126, 130);
+            txtMatkhau.Location = new Point(144, 130);
             txtMatkhau.Margin = new Padding(4, 3, 4, 3);
             txtMatkhau.Name = "txtMatkhau";
             txtMatkhau.PasswordChar = '*';
-            txtMatkhau.Size = new Size(420, 29);
+            txtMatkhau.Size = new Size(402, 29);
             txtMatkhau.TabIndex = 3;
             txtMatkhau.TextChanged += txtMatkhau_TextChanged;
             // 
@@ -111,7 +112,7 @@
             // 
             ckbHienThiMatKhau.AutoSize = true;
             ckbHienThiMatKhau.Font = new Font("SF Pro Text", 10.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            ckbHienThiMatKhau.Location = new Point(125, 175);
+            ckbHienThiMatKhau.Location = new Point(144, 178);
             ckbHienThiMatKhau.Margin = new Padding(4, 3, 4, 3);
             ckbHienThiMatKhau.Name = "ckbHienThiMatKhau";
             ckbHienThiMatKhau.Size = new Size(188, 25);
@@ -134,6 +135,7 @@
             // 
             // frmDangNhap
             // 
+            AcceptButton = btnDangnhap;
             AutoScaleDimensions = new SizeF(10F, 19F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(573, 294);
@@ -145,6 +147,7 @@
             Controls.Add(txtTaikhoan);
             Controls.Add(lbMatkhau);
             Controls.Add(lbTaikhoan);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Margin = new Padding(4, 3, 4, 3);
             Name = "frmDangNhap";
             StartPosition = FormStartPosition.CenterScreen;

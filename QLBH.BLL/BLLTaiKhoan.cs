@@ -11,6 +11,22 @@ namespace QLBH.BLL
         private DALTaiKhoan dalTaiKhoan = new DALTaiKhoan();
         private DALNhanVien dalNhanVien = new DALNhanVien();
 
+        private static readonly byte[] MuoiMacDinh = RandomNumberGenerator.GetBytes(16);
+
+        public string? DangNhap(string tenDangNhap, string matKhau)
+        {
+            tenDangNhap = tenDangNhap.Trim();
+            if (tenDangNhap.Length == 0 || tenDangNhap.Length > 40 || string.IsNullOrEmpty(matKhau))
+                return null;
+
+            var thongTin = dalTaiKhoan.LayThongTinDangNhap(tenDangNhap);
+            byte[] maBam = BamBiMat(matKhau, thongTin?.Muoi ?? MuoiMacDinh);
+            if (thongTin is { } taiKhoan && CryptographicOperations.FixedTimeEquals(maBam, taiKhoan.MatKhauHash))
+                return taiKhoan.TenDangNhap;
+
+            return null;
+        }
+
         public DataTable loadTaiKhoan()
         {
             return dalTaiKhoan.loadTaiKhoan();
@@ -33,6 +49,11 @@ namespace QLBH.BLL
                 throw new ArgumentException("Vui lòng chọn nhân viên hợp lệ.");
         }
 
+        private static byte[] BamBiMat(string biMat, byte[] muoi)
+        {
+            return Rfc2898DeriveBytes.Pbkdf2(biMat, muoi, 600000, HashAlgorithmName.SHA256, 32);
+        }
+
         private void TaoMatKhau(DTOTaiKhoan tk, string matKhau, string maKhoiPhuc)
         {
             if (string.IsNullOrWhiteSpace(matKhau) || matKhau.Length < 8)
@@ -42,8 +63,8 @@ namespace QLBH.BLL
             if (matKhau == maKhoiPhuc)
                 throw new ArgumentException("Mã khôi phục phải khác mật khẩu.");
             tk.Muoi = RandomNumberGenerator.GetBytes(16);
-            tk.MatKhauHash = Rfc2898DeriveBytes.Pbkdf2(matKhau, tk.Muoi, 600000, HashAlgorithmName.SHA256, 32);
-            tk.KhoiPhucHash = Rfc2898DeriveBytes.Pbkdf2("khoi-phuc:" + maKhoiPhuc, tk.Muoi, 600000, HashAlgorithmName.SHA256, 32);
+            tk.MatKhauHash = BamBiMat(matKhau, tk.Muoi);
+            tk.KhoiPhucHash = BamBiMat("khoi-phuc:" + maKhoiPhuc, tk.Muoi);
         }
 
         public bool InsertTaiKhoan(DTOTaiKhoan tk, string matKhau, string maKhoiPhuc)

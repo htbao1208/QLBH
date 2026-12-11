@@ -7,6 +7,25 @@ namespace QLBH.DAL
 {
     public class DALTaiKhoan : DBConnection
     {
+        public (string TenDangNhap, byte[] MatKhauHash, byte[] Muoi)? LayThongTinDangNhap(string tenDangNhap)
+        {
+            const string sql = @"SELECT TenDangNhap, MatKhauHash, Muoi
+                                 FROM dbo.TaiKhoan
+                                 WHERE TenDangNhap = @TenDangNhap
+                                   AND HoatDong = 1
+                                   AND (KhoaDen IS NULL OR KhoaDen <= SYSUTCDATETIME())";
+            using var connection = new SqlConnection(conn.ConnectionString);
+            using var command = new SqlCommand(sql, connection);
+            command.Parameters.Add("@TenDangNhap", SqlDbType.VarChar, 40).Value = tenDangNhap;
+
+            connection.Open();
+            using var reader = command.ExecuteReader(CommandBehavior.SingleRow);
+            if (!reader.Read())
+                return null;
+
+            return (reader.GetString(0), reader.GetFieldValue<byte[]>(1), reader.GetFieldValue<byte[]>(2));
+        }
+
         public DataTable loadTaiKhoan()
         {
             try

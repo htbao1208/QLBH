@@ -77,50 +77,53 @@ namespace QLBH.GUI
             layout.Dock = DockStyle.Fill;
             layout.Location = new Point(0, 0);
             layout.Name = "layout";
-            layout.Padding = new Padding(12);
+            layout.Padding = new Padding(18, 14, 18, 14);
             layout.RowCount = 6;
-            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 34F));
-            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
-            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 108F));
-            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 140F));
-            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
             layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 144F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 186F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 62F));
             layout.Size = new Size(992, 636);
             layout.TabIndex = 0;
             // 
             // danhSach
             // 
             danhSach.ColumnCount = 2;
-            danhSach.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 155F));
+            danhSach.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 174F));
             danhSach.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             danhSach.Controls.Add(lblDanhSachHoaDon, 0, 0);
             danhSach.Controls.Add(cboDanhSachHoaDon, 1, 0);
             danhSach.Dock = DockStyle.Fill;
-            danhSach.Location = new Point(12, 12);
-            danhSach.Margin = new Padding(0);
+            danhSach.Location = new Point(21, 14);
+            danhSach.Margin = new Padding(3, 0, 3, 0);
             danhSach.Name = "danhSach";
+            danhSach.Padding = new Padding(15, 0, 15, 0);
             danhSach.RowCount = 1;
             danhSach.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            danhSach.Size = new Size(968, 34);
+            danhSach.Size = new Size(950, 40);
             danhSach.TabIndex = 0;
             // 
             // lblDanhSachHoaDon
             // 
             lblDanhSachHoaDon.Dock = DockStyle.Fill;
-            lblDanhSachHoaDon.Location = new Point(3, 0);
+            lblDanhSachHoaDon.Location = new Point(15, 0);
+            lblDanhSachHoaDon.Margin = new Padding(0, 0, 8, 0);
             lblDanhSachHoaDon.Name = "lblDanhSachHoaDon";
-            lblDanhSachHoaDon.Size = new Size(149, 34);
+            lblDanhSachHoaDon.Size = new Size(166, 40);
             lblDanhSachHoaDon.TabIndex = 0;
             lblDanhSachHoaDon.Text = "Danh sách hóa đơn";
             lblDanhSachHoaDon.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // cboDanhSachHoaDon
             // 
-            cboDanhSachHoaDon.Dock = DockStyle.Fill;
+            cboDanhSachHoaDon.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             cboDanhSachHoaDon.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboDanhSachHoaDon.Location = new Point(158, 3);
+            cboDanhSachHoaDon.Location = new Point(189, 6);
+            cboDanhSachHoaDon.Margin = new Padding(0);
             cboDanhSachHoaDon.Name = "cboDanhSachHoaDon";
-            cboDanhSachHoaDon.Size = new Size(807, 31);
+            cboDanhSachHoaDon.Size = new Size(746, 31);
             cboDanhSachHoaDon.TabIndex = 1;
             cboDanhSachHoaDon.SelectionChangeCommitted += cboDanhSachHoaDon_SelectionChangeCommitted;
             // 
@@ -129,9 +132,9 @@ namespace QLBH.GUI
             lblTieuDe.Dock = DockStyle.Fill;
             lblTieuDe.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
             lblTieuDe.ForeColor = Color.FromArgb(31, 41, 55);
-            lblTieuDe.Location = new Point(15, 46);
+            lblTieuDe.Location = new Point(21, 54);
             lblTieuDe.Name = "lblTieuDe";
-            lblTieuDe.Size = new Size(962, 36);
+            lblTieuDe.Size = new Size(950, 38);
             lblTieuDe.TabIndex = 1;
             lblTieuDe.Text = "LẬP HÓA ĐƠN";
             lblTieuDe.TextAlign = ContentAlignment.MiddleLeft;
@@ -140,195 +143,211 @@ namespace QLBH.GUI
             // 
             grpThongTin.Controls.Add(thongTin);
             grpThongTin.Dock = DockStyle.Fill;
-            grpThongTin.Location = new Point(15, 85);
+            grpThongTin.Location = new Point(21, 96);
+            grpThongTin.Margin = new Padding(3, 4, 3, 6);
             grpThongTin.Name = "grpThongTin";
-            grpThongTin.Size = new Size(962, 102);
+            grpThongTin.Size = new Size(950, 134);
             grpThongTin.TabIndex = 2;
             grpThongTin.TabStop = false;
             grpThongTin.Text = "Thông tin hóa đơn";
             // 
             // thongTin
             // 
-            thongTin.ColumnCount = 4;
-            thongTin.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 105F));
+            thongTin.ColumnCount = 5;
+            thongTin.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 132F));
             thongTin.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            thongTin.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 105F));
+            thongTin.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 24F));
+            thongTin.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 132F));
             thongTin.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             thongTin.Controls.Add(lblMaHD, 0, 0);
             thongTin.Controls.Add(txtMaHD, 1, 0);
-            thongTin.Controls.Add(lblNgayHD, 2, 0);
-            thongTin.Controls.Add(dtpNgayHD, 3, 0);
+            thongTin.Controls.Add(lblNgayHD, 3, 0);
+            thongTin.Controls.Add(dtpNgayHD, 4, 0);
             thongTin.Controls.Add(lblKhachHang, 0, 1);
             thongTin.Controls.Add(cboKhachHang, 1, 1);
-            thongTin.Controls.Add(lblNhanVien, 2, 1);
-            thongTin.Controls.Add(cboNhanVien, 3, 1);
+            thongTin.Controls.Add(lblNhanVien, 3, 1);
+            thongTin.Controls.Add(cboNhanVien, 4, 1);
             thongTin.Dock = DockStyle.Fill;
             thongTin.Location = new Point(3, 26);
             thongTin.Name = "thongTin";
-            thongTin.Padding = new Padding(6);
+            thongTin.Padding = new Padding(12, 5, 12, 8);
             thongTin.RowCount = 2;
             thongTin.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
             thongTin.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-            thongTin.Size = new Size(956, 73);
+            thongTin.Size = new Size(944, 105);
             thongTin.TabIndex = 0;
             // 
             // lblMaHD
             // 
             lblMaHD.Dock = DockStyle.Fill;
-            lblMaHD.Location = new Point(9, 6);
+            lblMaHD.Location = new Point(12, 5);
+            lblMaHD.Margin = new Padding(0, 0, 8, 0);
             lblMaHD.Name = "lblMaHD";
-            lblMaHD.Size = new Size(99, 30);
+            lblMaHD.Size = new Size(124, 46);
             lblMaHD.TabIndex = 0;
             lblMaHD.Text = "Mã hóa đơn";
             lblMaHD.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // txtMaHD
             // 
-            txtMaHD.Dock = DockStyle.Fill;
-            txtMaHD.Location = new Point(114, 9);
+            txtMaHD.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            txtMaHD.Location = new Point(144, 13);
+            txtMaHD.Margin = new Padding(0);
             txtMaHD.MaxLength = 10;
             txtMaHD.Name = "txtMaHD";
             txtMaHD.PlaceholderText = "Tự sinh khi lưu";
             txtMaHD.ReadOnly = true;
-            txtMaHD.Size = new Size(361, 30);
+            txtMaHD.Size = new Size(316, 30);
             txtMaHD.TabIndex = 0;
             txtMaHD.TabStop = false;
             // 
             // lblNgayHD
             // 
             lblNgayHD.Dock = DockStyle.Fill;
-            lblNgayHD.Location = new Point(481, 6);
+            lblNgayHD.Location = new Point(484, 5);
+            lblNgayHD.Margin = new Padding(0, 0, 8, 0);
             lblNgayHD.Name = "lblNgayHD";
-            lblNgayHD.Size = new Size(99, 30);
+            lblNgayHD.Size = new Size(124, 46);
             lblNgayHD.TabIndex = 1;
             lblNgayHD.Text = "Ngày hóa đơn";
             lblNgayHD.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // dtpNgayHD
             // 
+            dtpNgayHD.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             dtpNgayHD.CustomFormat = "dd/MM/yyyy";
-            dtpNgayHD.Dock = DockStyle.Fill;
             dtpNgayHD.Format = DateTimePickerFormat.Custom;
-            dtpNgayHD.Location = new Point(586, 9);
+            dtpNgayHD.Location = new Point(616, 13);
+            dtpNgayHD.Margin = new Padding(0);
             dtpNgayHD.Name = "dtpNgayHD";
-            dtpNgayHD.Size = new Size(361, 30);
+            dtpNgayHD.Size = new Size(316, 30);
             dtpNgayHD.TabIndex = 1;
             // 
             // lblKhachHang
             // 
             lblKhachHang.Dock = DockStyle.Fill;
-            lblKhachHang.Location = new Point(9, 36);
+            lblKhachHang.Location = new Point(12, 51);
+            lblKhachHang.Margin = new Padding(0, 0, 8, 0);
             lblKhachHang.Name = "lblKhachHang";
-            lblKhachHang.Size = new Size(99, 31);
+            lblKhachHang.Size = new Size(124, 46);
             lblKhachHang.TabIndex = 2;
             lblKhachHang.Text = "Khách hàng";
             lblKhachHang.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // cboKhachHang
             // 
-            cboKhachHang.Dock = DockStyle.Fill;
+            cboKhachHang.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             cboKhachHang.DropDownStyle = ComboBoxStyle.DropDownList;
             cboKhachHang.DropDownWidth = 350;
-            cboKhachHang.Location = new Point(114, 39);
+            cboKhachHang.Location = new Point(144, 60);
+            cboKhachHang.Margin = new Padding(0);
             cboKhachHang.Name = "cboKhachHang";
-            cboKhachHang.Size = new Size(361, 31);
+            cboKhachHang.Size = new Size(316, 31);
             cboKhachHang.TabIndex = 2;
             // 
             // lblNhanVien
             // 
             lblNhanVien.Dock = DockStyle.Fill;
-            lblNhanVien.Location = new Point(481, 36);
+            lblNhanVien.Location = new Point(484, 51);
+            lblNhanVien.Margin = new Padding(0, 0, 8, 0);
             lblNhanVien.Name = "lblNhanVien";
-            lblNhanVien.Size = new Size(99, 31);
+            lblNhanVien.Size = new Size(124, 46);
             lblNhanVien.TabIndex = 3;
             lblNhanVien.Text = "Nhân viên";
             lblNhanVien.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // cboNhanVien
             // 
-            cboNhanVien.Dock = DockStyle.Fill;
+            cboNhanVien.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             cboNhanVien.DropDownStyle = ComboBoxStyle.DropDownList;
             cboNhanVien.DropDownWidth = 300;
-            cboNhanVien.Location = new Point(586, 39);
+            cboNhanVien.Location = new Point(616, 60);
+            cboNhanVien.Margin = new Padding(0);
             cboNhanVien.Name = "cboNhanVien";
-            cboNhanVien.Size = new Size(361, 31);
+            cboNhanVien.Size = new Size(316, 31);
             cboNhanVien.TabIndex = 3;
             // 
             // grpSanPham
             // 
             grpSanPham.Controls.Add(sanPham);
             grpSanPham.Dock = DockStyle.Fill;
-            grpSanPham.Location = new Point(15, 193);
+            grpSanPham.Location = new Point(21, 240);
+            grpSanPham.Margin = new Padding(3, 4, 3, 6);
             grpSanPham.Name = "grpSanPham";
-            grpSanPham.Size = new Size(962, 134);
+            grpSanPham.Size = new Size(950, 176);
             grpSanPham.TabIndex = 3;
             grpSanPham.TabStop = false;
             grpSanPham.Text = "Thêm sản phẩm vào hóa đơn";
             // 
             // sanPham
             // 
-            sanPham.ColumnCount = 4;
-            sanPham.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 105F));
+            sanPham.ColumnCount = 5;
+            sanPham.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 132F));
             sanPham.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            sanPham.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 105F));
+            sanPham.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 24F));
+            sanPham.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 132F));
             sanPham.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             sanPham.Controls.Add(lblSanPham, 0, 0);
             sanPham.Controls.Add(cboSanPham, 1, 0);
             sanPham.Controls.Add(lblSoLuong, 0, 1);
             sanPham.Controls.Add(nudSoLuong, 1, 1);
-            sanPham.Controls.Add(lblGiaBan, 2, 1);
-            sanPham.Controls.Add(txtGiaBan, 3, 1);
+            sanPham.Controls.Add(lblGiaBan, 3, 1);
+            sanPham.Controls.Add(txtGiaBan, 4, 1);
             sanPham.Controls.Add(btnThemDong, 1, 2);
-            sanPham.Controls.Add(btnXoaDong, 3, 2);
+            sanPham.Controls.Add(btnXoaDong, 4, 2);
             sanPham.Dock = DockStyle.Fill;
             sanPham.Location = new Point(3, 26);
             sanPham.Name = "sanPham";
-            sanPham.Padding = new Padding(6);
+            sanPham.Padding = new Padding(12, 5, 12, 8);
             sanPham.RowCount = 3;
             sanPham.RowStyles.Add(new RowStyle(SizeType.Percent, 33.33F));
             sanPham.RowStyles.Add(new RowStyle(SizeType.Percent, 33.33F));
             sanPham.RowStyles.Add(new RowStyle(SizeType.Percent, 33.34F));
-            sanPham.Size = new Size(956, 105);
+            sanPham.Size = new Size(944, 147);
             sanPham.TabIndex = 0;
             // 
             // lblSanPham
             // 
             lblSanPham.Dock = DockStyle.Fill;
-            lblSanPham.Location = new Point(9, 6);
+            lblSanPham.Location = new Point(12, 5);
+            lblSanPham.Margin = new Padding(0, 0, 8, 0);
             lblSanPham.Name = "lblSanPham";
-            lblSanPham.Size = new Size(99, 30);
+            lblSanPham.Size = new Size(124, 44);
             lblSanPham.TabIndex = 0;
             lblSanPham.Text = "Sản phẩm";
             lblSanPham.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // cboSanPham
             // 
-            sanPham.SetColumnSpan(cboSanPham, 3);
-            cboSanPham.Dock = DockStyle.Fill;
+            cboSanPham.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            sanPham.SetColumnSpan(cboSanPham, 4);
             cboSanPham.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboSanPham.Location = new Point(114, 9);
+            cboSanPham.Location = new Point(144, 13);
+            cboSanPham.Margin = new Padding(0);
             cboSanPham.Name = "cboSanPham";
-            cboSanPham.Size = new Size(833, 31);
+            cboSanPham.Size = new Size(788, 31);
             cboSanPham.TabIndex = 0;
             cboSanPham.SelectedIndexChanged += cboSanPham_SelectedIndexChanged;
             // 
             // lblSoLuong
             // 
             lblSoLuong.Dock = DockStyle.Fill;
-            lblSoLuong.Location = new Point(9, 36);
+            lblSoLuong.Location = new Point(12, 49);
+            lblSoLuong.Margin = new Padding(0, 0, 8, 0);
             lblSoLuong.Name = "lblSoLuong";
-            lblSoLuong.Size = new Size(99, 30);
+            lblSoLuong.Size = new Size(124, 44);
             lblSoLuong.TabIndex = 1;
             lblSoLuong.Text = "Số lượng";
             lblSoLuong.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // nudSoLuong
             // 
-            nudSoLuong.Dock = DockStyle.Fill;
-            nudSoLuong.Location = new Point(114, 39);
+            nudSoLuong.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            nudSoLuong.Location = new Point(144, 56);
+            nudSoLuong.Margin = new Padding(0);
             nudSoLuong.Maximum = new decimal(new int[] { int.MaxValue, 0, 0, 0 });
             nudSoLuong.Name = "nudSoLuong";
-            nudSoLuong.Size = new Size(361, 30);
+            nudSoLuong.Size = new Size(316, 30);
             nudSoLuong.TabIndex = 1;
             nudSoLuong.ThousandsSeparator = true;
             nudSoLuong.Value = new decimal(new int[] { 1, 0, 0, 0 });
@@ -336,20 +355,22 @@ namespace QLBH.GUI
             // lblGiaBan
             // 
             lblGiaBan.Dock = DockStyle.Fill;
-            lblGiaBan.Location = new Point(481, 36);
+            lblGiaBan.Location = new Point(484, 49);
+            lblGiaBan.Margin = new Padding(0, 0, 8, 0);
             lblGiaBan.Name = "lblGiaBan";
-            lblGiaBan.Size = new Size(99, 30);
+            lblGiaBan.Size = new Size(124, 44);
             lblGiaBan.TabIndex = 2;
             lblGiaBan.Text = "Giá bán (đ)";
             lblGiaBan.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // txtGiaBan
             // 
-            txtGiaBan.Dock = DockStyle.Fill;
-            txtGiaBan.Location = new Point(586, 39);
+            txtGiaBan.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            txtGiaBan.Location = new Point(616, 56);
+            txtGiaBan.Margin = new Padding(0);
             txtGiaBan.Name = "txtGiaBan";
             txtGiaBan.ReadOnly = true;
-            txtGiaBan.Size = new Size(361, 30);
+            txtGiaBan.Size = new Size(316, 30);
             txtGiaBan.TabIndex = 3;
             txtGiaBan.TabStop = false;
             txtGiaBan.TextAlign = HorizontalAlignment.Right;
@@ -357,9 +378,10 @@ namespace QLBH.GUI
             // btnThemDong
             // 
             btnThemDong.Dock = DockStyle.Fill;
-            btnThemDong.Location = new Point(114, 69);
+            btnThemDong.Location = new Point(144, 97);
+            btnThemDong.Margin = new Padding(0, 4, 0, 2);
             btnThemDong.Name = "btnThemDong";
-            btnThemDong.Size = new Size(361, 27);
+            btnThemDong.Size = new Size(316, 40);
             btnThemDong.TabIndex = 2;
             btnThemDong.Text = "Thêm dòng";
             btnThemDong.Click += btnThemDong_Click;
@@ -367,9 +389,10 @@ namespace QLBH.GUI
             // btnXoaDong
             // 
             btnXoaDong.Dock = DockStyle.Fill;
-            btnXoaDong.Location = new Point(586, 69);
+            btnXoaDong.Location = new Point(616, 97);
+            btnXoaDong.Margin = new Padding(0, 4, 0, 2);
             btnXoaDong.Name = "btnXoaDong";
-            btnXoaDong.Size = new Size(361, 27);
+            btnXoaDong.Size = new Size(316, 40);
             btnXoaDong.TabIndex = 3;
             btnXoaDong.Text = "Xóa dòng";
             btnXoaDong.Click += btnXoaDong_Click;
@@ -391,13 +414,13 @@ namespace QLBH.GUI
             dgvChiTiet.ColumnHeadersHeight = 29;
             dgvChiTiet.Columns.AddRange(new DataGridViewColumn[] { colMaSP, colTenSP, colDVTinh, colSoLuong, colGiaBan, colThanhTien });
             dgvChiTiet.Dock = DockStyle.Fill;
-            dgvChiTiet.Location = new Point(15, 333);
+            dgvChiTiet.Location = new Point(21, 425);
             dgvChiTiet.MultiSelect = false;
             dgvChiTiet.Name = "dgvChiTiet";
             dgvChiTiet.RowHeadersVisible = false;
             dgvChiTiet.RowHeadersWidth = 51;
             dgvChiTiet.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvChiTiet.Size = new Size(962, 144);
+            dgvChiTiet.Size = new Size(950, 132);
             dgvChiTiet.TabIndex = 4;
             dgvChiTiet.CellEndEdit += dgvChiTiet_CellEndEdit;
             dgvChiTiet.CellValidating += dgvChiTiet_CellValidating;
@@ -461,45 +484,47 @@ namespace QLBH.GUI
             // 
             // footer
             // 
-            footer.ColumnCount = 2;
+            footer.ColumnCount = 5;
             footer.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
-            footer.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 160F));
+            footer.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 132F));
+            footer.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 116F));
+            footer.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 116F));
+            footer.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 100F));
             footer.Controls.Add(lblTongTien, 0, 0);
             footer.Controls.Add(btnLuu, 1, 0);
-            footer.Controls.Add(btnLamTrong, 1, 1);
-            footer.Controls.Add(btnCapNhat, 1, 2);
-            footer.Controls.Add(btnXoaHoaDon, 1, 3);
+            footer.Controls.Add(btnLamTrong, 2, 0);
+            footer.Controls.Add(btnCapNhat, 3, 0);
+            footer.Controls.Add(btnXoaHoaDon, 4, 0);
             footer.Dock = DockStyle.Fill;
-            footer.Location = new Point(15, 483);
+            footer.Location = new Point(21, 563);
+            footer.Margin = new Padding(3, 3, 3, 0);
             footer.Name = "footer";
-            footer.RowCount = 4;
-            footer.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
-            footer.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
-            footer.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
-            footer.RowStyles.Add(new RowStyle(SizeType.Percent, 25F));
-            footer.Size = new Size(962, 138);
+            footer.RowCount = 1;
+            footer.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            footer.Size = new Size(950, 59);
             footer.TabIndex = 5;
             // 
             // lblTongTien
             // 
             lblTongTien.Dock = DockStyle.Fill;
             lblTongTien.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            lblTongTien.Location = new Point(3, 0);
+            lblTongTien.Location = new Point(0, 0);
+            lblTongTien.Margin = new Padding(0, 0, 12, 0);
             lblTongTien.Name = "lblTongTien";
-            lblTongTien.Padding = new Padding(0, 10, 0, 0);
-            footer.SetRowSpan(lblTongTien, 4);
-            lblTongTien.Size = new Size(796, 138);
+            lblTongTien.Size = new Size(474, 59);
             lblTongTien.TabIndex = 0;
             lblTongTien.Text = "Tổng tiền: 0 đồng";
+            lblTongTien.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // btnLuu
             // 
             btnLuu.BackColor = Color.FromArgb(31, 41, 55);
             btnLuu.Dock = DockStyle.Fill;
             btnLuu.ForeColor = Color.White;
-            btnLuu.Location = new Point(805, 3);
+            btnLuu.Location = new Point(494, 7);
+            btnLuu.Margin = new Padding(8, 7, 0, 7);
             btnLuu.Name = "btnLuu";
-            btnLuu.Size = new Size(154, 28);
+            btnLuu.Size = new Size(124, 45);
             btnLuu.TabIndex = 1;
             btnLuu.Text = "Lưu hóa đơn";
             btnLuu.UseVisualStyleBackColor = false;
@@ -509,9 +534,10 @@ namespace QLBH.GUI
             // 
             btnLamTrong.CausesValidation = false;
             btnLamTrong.Dock = DockStyle.Fill;
-            btnLamTrong.Location = new Point(805, 37);
+            btnLamTrong.Location = new Point(626, 7);
+            btnLamTrong.Margin = new Padding(8, 7, 0, 7);
             btnLamTrong.Name = "btnLamTrong";
-            btnLamTrong.Size = new Size(154, 28);
+            btnLamTrong.Size = new Size(108, 45);
             btnLamTrong.TabIndex = 2;
             btnLamTrong.Text = "Làm trống";
             btnLamTrong.Click += btnLamTrong_Click;
@@ -520,9 +546,10 @@ namespace QLBH.GUI
             // 
             btnCapNhat.Dock = DockStyle.Fill;
             btnCapNhat.Enabled = false;
-            btnCapNhat.Location = new Point(805, 71);
+            btnCapNhat.Location = new Point(742, 7);
+            btnCapNhat.Margin = new Padding(8, 7, 0, 7);
             btnCapNhat.Name = "btnCapNhat";
-            btnCapNhat.Size = new Size(154, 28);
+            btnCapNhat.Size = new Size(108, 45);
             btnCapNhat.TabIndex = 3;
             btnCapNhat.Text = "Cập nhật";
             btnCapNhat.Click += btnCapNhat_Click;
@@ -532,9 +559,10 @@ namespace QLBH.GUI
             btnXoaHoaDon.CausesValidation = false;
             btnXoaHoaDon.Dock = DockStyle.Fill;
             btnXoaHoaDon.Enabled = false;
-            btnXoaHoaDon.Location = new Point(805, 105);
+            btnXoaHoaDon.Location = new Point(858, 7);
+            btnXoaHoaDon.Margin = new Padding(8, 7, 0, 7);
             btnXoaHoaDon.Name = "btnXoaHoaDon";
-            btnXoaHoaDon.Size = new Size(154, 30);
+            btnXoaHoaDon.Size = new Size(92, 45);
             btnXoaHoaDon.TabIndex = 4;
             btnXoaHoaDon.Text = "Xóa";
             btnXoaHoaDon.Click += btnXoaHoaDon_Click;
