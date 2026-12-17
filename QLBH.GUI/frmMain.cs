@@ -77,6 +77,20 @@ namespace QLBH.GUI
 
             formCon.Show();
         }
+
+        // Bản của Huy dùng nút riêng. Nhánh Thoa đã có btnNhapXuat.
+        // private void btnPhieuKho_Click(object sender, EventArgs e)
+        // {
+        //     MoFormCon(new frmPhieuKho());
+        // }
+        private void btnNhapXuat_Click(object? sender, EventArgs e)
+        {
+            if (formDangMo is frmPhieuKho { IsDisposed: false })
+                return;
+
+            MoFormCon(() => new frmPhieuKho());
+        }
+
         private void btnNhanVien_Click(object? sender, EventArgs e)
         {
             MoFormCon(() => new frmNhanVien());

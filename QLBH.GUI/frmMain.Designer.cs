@@ -272,6 +272,7 @@
             btnNhapXuat.TextAlign = ContentAlignment.MiddleLeft;
             btnNhapXuat.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnNhapXuat.UseVisualStyleBackColor = true;
+            btnNhapXuat.Click += btnNhapXuat_Click;
             // 
             // btnThietLap
             // 
