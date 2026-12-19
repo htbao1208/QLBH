@@ -175,6 +175,7 @@
             btnLSNhapXuat.TabIndex = 16;
             btnLSNhapXuat.Text = "Lịch sử nhập/xuất";
             btnLSNhapXuat.UseVisualStyleBackColor = false;
+            btnLSNhapXuat.Click += btnLSNhapXuat_Click;
             // 
             // btnLoad
             // 
@@ -215,7 +216,7 @@
             btnDelete.TabIndex = 12;
             btnDelete.Text = "Delete";
             btnDelete.UseVisualStyleBackColor = false;
-            btnDelete.Click += btnDelete_Click_1;
+            btnDelete.Click += btnDelete_Click;
             // 
             // btnUpdate
             // 
@@ -227,6 +228,7 @@
             btnUpdate.TabIndex = 11;
             btnUpdate.Text = "Update";
             btnUpdate.UseVisualStyleBackColor = false;
+            btnUpdate.Click += btnUpdate_Click;
             // 
             // btnInsert
             // 

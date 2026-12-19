@@ -25,6 +25,16 @@ namespace QLBH.BLL
         }
         public bool DeleteSanPham(string masp)
         {
+            masp = masp.Trim();
+            if (string.IsNullOrWhiteSpace(masp))
+            {
+                throw new ArgumentException("Mã sản phẩm không được để trống.", nameof(masp));
+            }
+            string lyDo = dAL.KiemTraLichSuSanPham(masp);
+            if (!string.IsNullOrWhiteSpace(lyDo))
+            {
+                throw new InvalidOperationException($"Không thể xóa sản phẩm đã tồn tại lịch sử giao dịch");
+            }
             return dAL.DeleteSanPham(masp);
         }
         public DataTable SearchSanPham(string tuKhoa)

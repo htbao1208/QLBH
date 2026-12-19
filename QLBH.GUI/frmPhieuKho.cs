@@ -292,8 +292,8 @@ namespace QLBH.GUI
                 colMaSP.ReadOnly = colTenSP.ReadOnly = colDVTinh.ReadOnly = colThanhTien.ReadOnly = true;
             dtpNgay.Enabled = cboNhanVien.Enabled = !chiXem;
             txtGhiChu.ReadOnly = chiXem;
-            lblTieuDe.Text = ganHoaDon ? "Phiếu xuất theo hóa đơn • Chỉ xem và in"
-                : daLuu ? "QUẢN LÝ NHẬP / XUẤT HÀNG" : "Phiếu nhập kho • Phiếu xuất tự tạo khi lưu hóa đơn";
+            lblTieuDe.Text = ganHoaDon ? "Phiếu xuất theo hóa đơn"
+                : daLuu ? "QUẢN LÝ NHẬP / XUẤT HÀNG" : "Phiếu nhập kho";
             btnLuu.Enabled = duLieuDaSanSang && !daLuu && !chiXem;
             btnCapNhat.Enabled = duLieuDaSanSang && daLuu && !chiXem;
             btnXoaPhieu.Enabled = duLieuDaSanSang && daLuu && !ganHoaDon;

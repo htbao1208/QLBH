@@ -9,13 +9,6 @@ namespace QLBH.GUI
         public frmSanPham()
         {
             InitializeComponent();
-
-            btnInsert.Click += btnInsert_Click;
-            btnUpdate.Click += btnUpdate_Click;
-            btnDelete.Click += btnDelete_Click;
-            btnReset.Click += btnReset_Click;
-            btnSearch.Click += btnSearch_Click;
-            btnLSNhapXuat.Click += btnLSNhapXuat_Click;
         }
 
         private void btnLSNhapXuat_Click(object? sender, EventArgs e)
@@ -127,8 +120,7 @@ namespace QLBH.GUI
         {
             try
             {
-                BLLSanPham bLLSanPham = new BLLSanPham();
-                GanDuLieuSanPham(bLLSanPham.loadSanPham());
+                GanDuLieuSanPham(bllSanPham.loadSanPham());
                 dgvSanPham.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
                 dgvSanPham.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
                 dgvSanPham.MultiSelect = false;
@@ -175,8 +167,7 @@ namespace QLBH.GUI
 
         private void btnLoad_Click(object sender, EventArgs e)
         {
-            BLLSanPham bLLSanPham = new BLLSanPham();
-            GanDuLieuSanPham(bLLSanPham.loadSanPham());
+            GanDuLieuSanPham(bllSanPham.loadSanPham());
         }
 
 
@@ -296,10 +287,15 @@ namespace QLBH.GUI
                     MessageBox.Show("Không tìm thấy sản phẩm để xóa.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message, "Không thể xóa sản phẩm", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi: " + ex.Message);
+                MessageBox.Show("Có lỗi xảy ra khi xóa sản phẩm:\n " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+
         }
 
         private void btnReset_Click(object sender, EventArgs e)
@@ -344,12 +340,6 @@ namespace QLBH.GUI
         {
 
         }
-
-        private void btnDelete_Click_1(object sender, EventArgs e)
-        {
-
-        }
-
         private void label1_Click(object sender, EventArgs e)
         {
 
