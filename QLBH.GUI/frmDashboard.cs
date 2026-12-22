@@ -2,6 +2,7 @@
 using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.Reflection;
+using Microsoft.Reporting.WinForms;
 using QLBH.BLL;
 using QLBH.DTO;
 
@@ -23,6 +24,8 @@ namespace QLBH.GUI
         public frmDashboard()
         {
             InitializeComponent();
+            cboLoaiBaoCao.SelectedIndex = 0;
+            cboLoaiBaoCao.SelectedIndexChanged += cboLoaiBaoCao_SelectedIndexChanged;
 
             dgvHoaDonGanDay.AutoGenerateColumns = false;
             dgvKhachHangTiemNang.AutoGenerateColumns = false;
@@ -39,25 +42,116 @@ namespace QLBH.GUI
             dtpDenNgay.Value = DateTime.Today;
             dtpTuNgay.Value = DateTime.Today.AddDays(-29);
 
-            TaiDuLieuDashboard(tuDongDieuChinhKhoangNgay: true);
+            daTaiHoaDon = TaiDuLieuDashboard(tuDongDieuChinhKhoangNgay: true);
             ApDungBoLoc();
         }
 
         private void btnLoc_Click(object? sender, EventArgs e)
+        {
+            if (KhoangNgayHopLe()) HienThiTheoLuaChon(true);
+        }
+
+        private bool KhoangNgayHopLe()
         {
             if (dtpTuNgay.Value.Date > dtpDenNgay.Value.Date)
             {
                 MessageBox.Show("Ngày bắt đầu không được lớn hơn ngày kết thúc.",
                     "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 dtpTuNgay.Focus();
+                return false;
+            }
+            return true;
+        }
+
+        private readonly BLLBaoCao bllBaoCao = new();
+        private bool daTaiHoaDon;
+
+        private void cboLoaiBaoCao_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            if (cboLoaiBaoCao.SelectedIndex < 0) return;
+            if (cboLoaiBaoCao.SelectedIndex > 0 && !KhoangNgayHopLe())
+            {
+                cboLoaiBaoCao.SelectedIndex = 0;
+                return;
+            }
+            HienThiTheoLuaChon(false);
+        }
+
+        private void HienThiTheoLuaChon(bool taiLai)
+        {
+            var loai = (LoaiBaoCao)cboLoaiBaoCao.SelectedIndex;
+            AutoScrollPosition = Point.Empty;
+            if (loai == LoaiBaoCao.TongQuan)
+            {
+                HienTongQuan(true);
+                if (taiLai)
+                    daTaiHoaDon = TaiDuLieuDashboard(tuDongDieuChinhKhoangNgay: false);
+                ApDungBoLoc();
                 return;
             }
 
-            TaiDuLieuDashboard(tuDongDieuChinhKhoangNgay: false);
-            ApDungBoLoc();
+            try
+            {
+                UseWaitCursor = true;
+                if (loai != LoaiBaoCao.NhapXuatTon && (taiLai || !daTaiHoaDon))
+                {
+                    daTaiHoaDon = TaiDuLieuDashboard(tuDongDieuChinhKhoangNgay: false);
+                    if (!daTaiHoaDon)
+                    {
+                        cboLoaiBaoCao.SelectedIndex = 0;
+                        return;
+                    }
+                }
+
+                string ten = danhSachHoaDon.FirstOrDefault()?.TenCuaHang
+                    ?? new BLLPhieuKho().LayThongTinCuaHang().TenCuaHang;
+                var bc = bllBaoCao.LapBaoCao(loai, dtpTuNgay.Value, dtpDenNgay.Value,
+                    LayHoaDonTrongKy(), ten);
+
+                HienTongQuan(false);
+                XemBaoCao(bc);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, "Không thể xem báo cáo: " + ex.Message, "Lỗi",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                cboLoaiBaoCao.SelectedIndex = 0;
+            }
+            finally
+            {
+                UseWaitCursor = false;
+            }
         }
 
-        private void TaiDuLieuDashboard(bool tuDongDieuChinhKhoangNgay)
+        private void XemBaoCao(DTOBaoCao bc)
+        {
+            reportViewer1.Reset();
+            reportViewer1.ProcessingMode = ProcessingMode.Local;
+            // Mỗi loại báo cáo có một mẫu RDLC cùng tên trong thư mục Reports.
+            reportViewer1.LocalReport.ReportEmbeddedResource = $"QLBH.GUI.Reports.{bc.Loai}.rdlc";
+            reportViewer1.LocalReport.DataSources.Clear();
+            reportViewer1.LocalReport.DataSources.Add(new ReportDataSource("DataSetBaoCao", bc.DuLieu));
+            reportViewer1.LocalReport.SetParameters(new ReportParameter[]
+            {
+                new ReportParameter("pTenCuaHang", bc.TenCuaHang),
+                new ReportParameter("pTuNgay", bc.TuNgay.ToString("dd/MM/yyyy")),
+                new ReportParameter("pDenNgay", bc.DenNgay.ToString("dd/MM/yyyy"))
+            });
+            reportViewer1.RefreshReport();
+        }
+
+        private void HienTongQuan(bool hien)
+        {
+            reportViewer1.Visible = !hien;
+            if (hien && reportViewer1.LocalReport.ReportEmbeddedResource != null)
+                reportViewer1.Reset();
+            lblTieuDe.Text = hien ? "TỔNG QUAN BÁN HÀNG" : "BÁO CÁO";
+            foreach (var panel in new[] { pnlKpiDoanhThu, pnlKpiHoaDon, pnlKpiSanPham, pnlKpiKhachHang,
+                pnlBieuDoDoanhThu, pnlBieuDoTopSP, pnlHoaDonGanDay, pnlKhachHangTiemNang })
+                panel.Visible = hien;
+        }
+
+        private bool TaiDuLieuDashboard(bool tuDongDieuChinhKhoangNgay)
         {
             try
             {
@@ -96,25 +190,33 @@ namespace QLBH.GUI
                         dtpTuNgay.Value = ngayCuNhat > macDinhTuNgay ? ngayCuNhat : macDinhTuNgay;
                     }
                 }
+                return true;
             }
             catch (Exception ex)
             {
+                danhSachHoaDon.Clear();
                 MessageBox.Show("Không thể tải dữ liệu tổng quan: " + ex.Message
                     + "\nVui lòng kiểm tra kết nối cơ sở dữ liệu.",
                     "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
             }
         }
 
-        private void ApDungBoLoc()
+        private List<DTOHoaDon> LayHoaDonTrongKy()
         {
             DateTime tuNgay = dtpTuNgay.Value.Date;
             DateTime denNgay = dtpDenNgay.Value.Date;
 
-            List<DTOHoaDon> hoaDonTrongKy = danhSachHoaDon
+            return danhSachHoaDon
                 .Where(hd => hd.NgayHD.Date >= tuNgay && hd.NgayHD.Date <= denNgay)
                 .OrderByDescending(hd => hd.NgayHD)
                 .ThenByDescending(hd => hd.MaHD, StringComparer.OrdinalIgnoreCase)
                 .ToList();
+        }
+
+        private void ApDungBoLoc()
+        {
+            var hoaDonTrongKy = LayHoaDonTrongKy();
 
             // 1. Cập nhật 4 thẻ KPI
             decimal tongDoanhThu = hoaDonTrongKy.Sum(hd => (decimal)hd.ThanhTien);

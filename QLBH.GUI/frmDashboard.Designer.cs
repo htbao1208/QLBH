@@ -32,6 +32,8 @@
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             lblTieuDe = new Label();
+            cboLoaiBaoCao = new ComboBox();
+            reportViewer1 = new Microsoft.Reporting.WinForms.ReportViewer();
             lblTuNgay = new Label();
             dtpTuNgay = new DateTimePicker();
             lblDenNgay = new Label();
@@ -96,20 +98,44 @@
             // lblTieuDe
             // 
             lblTieuDe.AutoSize = true;
-            lblTieuDe.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblTieuDe.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             lblTieuDe.ForeColor = Color.FromArgb(31, 41, 55);
-            lblTieuDe.Location = new Point(12, 14);
+            lblTieuDe.Location = new Point(12, 16);
             lblTieuDe.Name = "lblTieuDe";
             lblTieuDe.Size = new Size(227, 25);
             lblTieuDe.TabIndex = 0;
             lblTieuDe.Text = "TỔNG QUAN BÁN HÀNG";
+            //
+            // cboLoaiBaoCao
+            //
+            cboLoaiBaoCao.AccessibleName = "Loại báo cáo";
+            cboLoaiBaoCao.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboLoaiBaoCao.Font = new Font("Segoe UI", 9F);
+            cboLoaiBaoCao.Items.AddRange(new object[] { "Tổng quan", "Doanh thu theo ngày", "Nhập xuất tồn", "Doanh thu theo nhân viên", "Thống kê khách hàng" });
+            cboLoaiBaoCao.Location = new Point(216, 16);
+            cboLoaiBaoCao.Name = "cboLoaiBaoCao";
+            cboLoaiBaoCao.Size = new Size(184, 23);
+            cboLoaiBaoCao.TabIndex = 0;
+            //
+            // reportViewer1
+            //
+            reportViewer1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            reportViewer1.Location = new Point(12, 54);
+            reportViewer1.Name = "reportViewer1";
+            reportViewer1.ShowToolBar = true;
+            reportViewer1.ShowFindControls = true;
+            reportViewer1.ShowExportButton = true;
+            reportViewer1.ShowPrintButton = true;
+            reportViewer1.Size = new Size(803, 570);
+            reportViewer1.TabIndex = 14;
+            reportViewer1.Visible = false;
             // 
             // lblTuNgay
             // 
             lblTuNgay.AutoSize = true;
             lblTuNgay.Font = new Font("Segoe UI", 9.5F);
             lblTuNgay.ForeColor = Color.FromArgb(75, 85, 99);
-            lblTuNgay.Location = new Point(332, 20);
+            lblTuNgay.Location = new Point(408, 20);
             lblTuNgay.Name = "lblTuNgay";
             lblTuNgay.Size = new Size(57, 17);
             lblTuNgay.TabIndex = 1;
@@ -119,9 +145,9 @@
             // 
             dtpTuNgay.Font = new Font("Segoe UI", 9.5F);
             dtpTuNgay.Format = DateTimePickerFormat.Short;
-            dtpTuNgay.Location = new Point(394, 16);
+            dtpTuNgay.Location = new Point(468, 16);
             dtpTuNgay.Name = "dtpTuNgay";
-            dtpTuNgay.Size = new Size(130, 24);
+            dtpTuNgay.Size = new Size(100, 24);
             dtpTuNgay.TabIndex = 2;
             // 
             // lblDenNgay
@@ -129,7 +155,7 @@
             lblDenNgay.AutoSize = true;
             lblDenNgay.Font = new Font("Segoe UI", 9.5F);
             lblDenNgay.ForeColor = Color.FromArgb(75, 85, 99);
-            lblDenNgay.Location = new Point(534, 20);
+            lblDenNgay.Location = new Point(578, 20);
             lblDenNgay.Name = "lblDenNgay";
             lblDenNgay.Size = new Size(65, 17);
             lblDenNgay.TabIndex = 3;
@@ -139,9 +165,9 @@
             // 
             dtpDenNgay.Font = new Font("Segoe UI", 9.5F);
             dtpDenNgay.Format = DateTimePickerFormat.Short;
-            dtpDenNgay.Location = new Point(604, 16);
+            dtpDenNgay.Location = new Point(646, 16);
             dtpDenNgay.Name = "dtpDenNgay";
-            dtpDenNgay.Size = new Size(130, 24);
+            dtpDenNgay.Size = new Size(100, 24);
             dtpDenNgay.TabIndex = 4;
             // 
             // btnLoc
@@ -152,7 +178,7 @@
             btnLoc.FlatStyle = FlatStyle.Flat;
             btnLoc.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnLoc.ForeColor = Color.White;
-            btnLoc.Location = new Point(742, 15);
+            btnLoc.Location = new Point(752, 15);
             btnLoc.Name = "btnLoc";
             btnLoc.Size = new Size(56, 27);
             btnLoc.TabIndex = 5;
@@ -634,12 +660,14 @@
             Controls.Add(pnlKpiSanPham);
             Controls.Add(pnlKpiHoaDon);
             Controls.Add(pnlKpiDoanhThu);
+            Controls.Add(cboLoaiBaoCao);
             Controls.Add(btnLoc);
             Controls.Add(dtpDenNgay);
             Controls.Add(lblDenNgay);
             Controls.Add(dtpTuNgay);
             Controls.Add(lblTuNgay);
             Controls.Add(lblTieuDe);
+            Controls.Add(reportViewer1);
             Font = new Font("Segoe UI", 9.5F);
             Name = "frmDashboard";
             Text = "Tổng quan bán hàng";
@@ -671,6 +699,8 @@
         #endregion
 
         private Label lblTieuDe;
+        private ComboBox cboLoaiBaoCao;
+        private Microsoft.Reporting.WinForms.ReportViewer reportViewer1;
         private Label lblTuNgay;
         private DateTimePicker dtpTuNgay;
         private Label lblDenNgay;
