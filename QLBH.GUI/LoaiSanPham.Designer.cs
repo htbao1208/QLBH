@@ -51,16 +51,18 @@ namespace QLBH.GUI
             // label1
             // 
             label1.AutoSize = true;
-            label1.Font = new Font("SF Pro Text Semibold", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.Font = new Font("Microsoft Sans Serif", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.FromArgb(31, 41, 55);
-            label1.Location = new Point(306, 19);
+            label1.Location = new Point(245, 20);
+            label1.Margin = new Padding(2, 0, 2, 0);
             label1.Name = "label1";
-            label1.Size = new Size(368, 33);
+            label1.Size = new Size(382, 32);
             label1.TabIndex = 0;
             label1.Text = "QUẢN LÝ LOẠI SẢN PHẨM";
             // 
             // groupBox1
             // 
+            groupBox1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             groupBox1.Controls.Add(lblThongTin);
             groupBox1.Controls.Add(btnSearch);
             groupBox1.Controls.Add(txtTimKiem);
@@ -74,9 +76,11 @@ namespace QLBH.GUI
             groupBox1.Controls.Add(lbTenLoai);
             groupBox1.Controls.Add(txtMaLoai);
             groupBox1.Controls.Add(lbMaLoai);
-            groupBox1.Location = new Point(12, 67);
+            groupBox1.Location = new Point(10, 71);
+            groupBox1.Margin = new Padding(2, 3, 2, 3);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(968, 167);
+            groupBox1.Padding = new Padding(2, 3, 2, 3);
+            groupBox1.Size = new Size(774, 176);
             groupBox1.TabIndex = 1;
             groupBox1.TabStop = false;
             groupBox1.Text = "Group Loại sản phẩm";
@@ -85,33 +89,37 @@ namespace QLBH.GUI
             // 
             lblThongTin.AutoSize = true;
             lblThongTin.ForeColor = Color.DimGray;
-            lblThongTin.Location = new Point(15, 172);
+            lblThongTin.Location = new Point(12, 181);
+            lblThongTin.Margin = new Padding(2, 0, 2, 0);
             lblThongTin.Name = "lblThongTin";
-            lblThongTin.Size = new Size(0, 19);
+            lblThongTin.Size = new Size(0, 20);
             lblThongTin.TabIndex = 12;
             // 
             // btnSearch
             // 
-            btnSearch.Location = new Point(862, 124);
+            btnSearch.Location = new Point(690, 131);
+            btnSearch.Margin = new Padding(2, 3, 2, 3);
             btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(99, 30);
+            btnSearch.Size = new Size(79, 32);
             btnSearch.TabIndex = 11;
             btnSearch.Text = "Search";
             btnSearch.UseVisualStyleBackColor = true;
             // 
             // txtTimKiem
             // 
-            txtTimKiem.Location = new Point(99, 124);
+            txtTimKiem.Location = new Point(79, 131);
+            txtTimKiem.Margin = new Padding(2, 3, 2, 3);
             txtTimKiem.Name = "txtTimKiem";
-            txtTimKiem.Size = new Size(757, 27);
+            txtTimKiem.Size = new Size(606, 27);
             txtTimKiem.TabIndex = 10;
             // 
             // lbTimKiem
             // 
             lbTimKiem.AutoSize = true;
-            lbTimKiem.Location = new Point(15, 124);
+            lbTimKiem.Location = new Point(12, 131);
+            lbTimKiem.Margin = new Padding(2, 0, 2, 0);
             lbTimKiem.Name = "lbTimKiem";
-            lbTimKiem.Size = new Size(78, 19);
+            lbTimKiem.Size = new Size(70, 20);
             lbTimKiem.TabIndex = 9;
             lbTimKiem.Text = "Tìm kiếm";
             // 
@@ -119,9 +127,10 @@ namespace QLBH.GUI
             // 
             btnLoad.BackColor = Color.FromArgb(31, 41, 55);
             btnLoad.ForeColor = SystemColors.ButtonHighlight;
-            btnLoad.Location = new Point(582, 68);
+            btnLoad.Location = new Point(466, 72);
+            btnLoad.Margin = new Padding(2, 3, 2, 3);
             btnLoad.Name = "btnLoad";
-            btnLoad.Size = new Size(137, 39);
+            btnLoad.Size = new Size(110, 41);
             btnLoad.TabIndex = 8;
             btnLoad.Text = "Load";
             btnLoad.UseVisualStyleBackColor = false;
@@ -130,9 +139,10 @@ namespace QLBH.GUI
             // 
             btnDelete.BackColor = Color.FromArgb(31, 41, 55);
             btnDelete.ForeColor = SystemColors.ButtonHighlight;
-            btnDelete.Location = new Point(457, 68);
+            btnDelete.Location = new Point(366, 72);
+            btnDelete.Margin = new Padding(2, 3, 2, 3);
             btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(119, 39);
+            btnDelete.Size = new Size(95, 41);
             btnDelete.TabIndex = 7;
             btnDelete.Text = "Delete";
             btnDelete.UseVisualStyleBackColor = false;
@@ -141,9 +151,10 @@ namespace QLBH.GUI
             // 
             btnUpdate.BackColor = Color.FromArgb(31, 41, 55);
             btnUpdate.ForeColor = SystemColors.ButtonHighlight;
-            btnUpdate.Location = new Point(331, 68);
+            btnUpdate.Location = new Point(265, 72);
+            btnUpdate.Margin = new Padding(2, 3, 2, 3);
             btnUpdate.Name = "btnUpdate";
-            btnUpdate.Size = new Size(120, 39);
+            btnUpdate.Size = new Size(96, 41);
             btnUpdate.TabIndex = 6;
             btnUpdate.Text = "Update";
             btnUpdate.UseVisualStyleBackColor = false;
@@ -153,9 +164,10 @@ namespace QLBH.GUI
             // 
             btnInsert.BackColor = Color.FromArgb(31, 41, 55);
             btnInsert.ForeColor = SystemColors.ButtonHighlight;
-            btnInsert.Location = new Point(221, 68);
+            btnInsert.Location = new Point(177, 72);
+            btnInsert.Margin = new Padding(2, 3, 2, 3);
             btnInsert.Name = "btnInsert";
-            btnInsert.Size = new Size(104, 39);
+            btnInsert.Size = new Size(83, 41);
             btnInsert.TabIndex = 5;
             btnInsert.Text = "Insert";
             btnInsert.UseVisualStyleBackColor = false;
@@ -164,44 +176,49 @@ namespace QLBH.GUI
             // 
             btnReset.BackColor = Color.FromArgb(31, 41, 55);
             btnReset.ForeColor = SystemColors.ButtonHighlight;
-            btnReset.Location = new Point(100, 68);
+            btnReset.Location = new Point(80, 72);
+            btnReset.Margin = new Padding(2, 3, 2, 3);
             btnReset.Name = "btnReset";
-            btnReset.Size = new Size(115, 39);
+            btnReset.Size = new Size(92, 41);
             btnReset.TabIndex = 4;
             btnReset.Text = "Reset";
             btnReset.UseVisualStyleBackColor = false;
             // 
             // txtTenLoai
             // 
-            txtTenLoai.Location = new Point(412, 26);
+            txtTenLoai.Location = new Point(330, 27);
+            txtTenLoai.Margin = new Padding(2, 3, 2, 3);
             txtTenLoai.MaxLength = 50;
             txtTenLoai.Name = "txtTenLoai";
-            txtTenLoai.Size = new Size(550, 27);
+            txtTenLoai.Size = new Size(441, 27);
             txtTenLoai.TabIndex = 3;
             // 
             // lbTenLoai
             // 
             lbTenLoai.AutoSize = true;
-            lbTenLoai.Location = new Point(330, 31);
+            lbTenLoai.Location = new Point(264, 33);
+            lbTenLoai.Margin = new Padding(2, 0, 2, 0);
             lbTenLoai.Name = "lbTenLoai";
-            lbTenLoai.Size = new Size(72, 19);
+            lbTenLoai.Size = new Size(64, 20);
             lbTenLoai.TabIndex = 2;
             lbTenLoai.Text = "Tên Loại";
             // 
             // txtMaLoai
             // 
-            txtMaLoai.Location = new Point(100, 26);
+            txtMaLoai.Location = new Point(80, 27);
+            txtMaLoai.Margin = new Padding(2, 3, 2, 3);
             txtMaLoai.MaxLength = 10;
             txtMaLoai.Name = "txtMaLoai";
-            txtMaLoai.Size = new Size(200, 27);
+            txtMaLoai.Size = new Size(161, 27);
             txtMaLoai.TabIndex = 1;
             // 
             // lbMaLoai
             // 
             lbMaLoai.AutoSize = true;
-            lbMaLoai.Location = new Point(15, 31);
+            lbMaLoai.Location = new Point(12, 33);
+            lbMaLoai.Margin = new Padding(2, 0, 2, 0);
             lbMaLoai.Name = "lbMaLoai";
-            lbMaLoai.Size = new Size(68, 19);
+            lbMaLoai.Size = new Size(62, 20);
             lbMaLoai.TabIndex = 0;
             lbMaLoai.Text = "Mã Loại";
             // 
@@ -209,26 +226,29 @@ namespace QLBH.GUI
             // 
             dgvLoaiSanPham.AllowUserToAddRows = false;
             dgvLoaiSanPham.AllowUserToDeleteRows = false;
+            dgvLoaiSanPham.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvLoaiSanPham.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvLoaiSanPham.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvLoaiSanPham.Location = new Point(12, 240);
+            dgvLoaiSanPham.Location = new Point(10, 253);
+            dgvLoaiSanPham.Margin = new Padding(2, 3, 2, 3);
             dgvLoaiSanPham.MultiSelect = false;
             dgvLoaiSanPham.Name = "dgvLoaiSanPham";
             dgvLoaiSanPham.ReadOnly = true;
             dgvLoaiSanPham.RowHeadersWidth = 51;
             dgvLoaiSanPham.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvLoaiSanPham.Size = new Size(968, 377);
+            dgvLoaiSanPham.Size = new Size(774, 397);
             dgvLoaiSanPham.TabIndex = 2;
             // 
             // frmLoaiSanPham
             // 
-            AutoScaleDimensions = new SizeF(10F, 19F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
-            ClientSize = new Size(992, 629);
+            ClientSize = new Size(794, 662);
             Controls.Add(dgvLoaiSanPham);
             Controls.Add(groupBox1);
             Controls.Add(label1);
+            Margin = new Padding(2, 3, 2, 3);
             Name = "frmLoaiSanPham";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Loại Sản Phẩm";

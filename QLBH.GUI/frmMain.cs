@@ -183,7 +183,7 @@ namespace QLBH.GUI
         }
         private void btnKhachHang_Click(object sender, EventArgs e)
         {
-           
+
             MoFormCon(() => new frmKhachHang());
         }
         private void btnHoaDon_Click(object sender, EventArgs e)
@@ -215,6 +215,8 @@ namespace QLBH.GUI
         {
 
         }
+
+   
     }
 }
 
