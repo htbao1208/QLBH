@@ -1,6 +1,5 @@
 using System.ComponentModel;
 using System.Data;
-using System.Drawing.Printing;
 using System.Globalization;
 using QLBH.BLL;
 using QLBH.DTO;
@@ -14,8 +13,6 @@ namespace QLBH.GUI
         private int idDangChon;
         private bool duLieuDaSanSang;
         private bool ganHoaDon;
-        private DTOPhieuKho? phieuDangIn;
-        private (string TenCuaHang, string DiaChi, string DienThoai) thongTinCuaHangDangIn;
 
         public frmPhieuKho()
         {
@@ -386,74 +383,22 @@ namespace QLBH.GUI
             if (idDangChon == 0) return;
             try
             {
-                phieuDangIn = bllPhieuKho.LayPhieuKho(idDangChon);
-                thongTinCuaHangDangIn = bllPhieuKho.LayThongTinCuaHang();
-                using var inPhieu = new PrintDocument();
-                inPhieu.PrintPage += InPhieu_PrintPage;
-                using var xem = new PrintPreviewDialog { Document = inPhieu, Width = 900, Height = 700 };
+                var phieu = bllPhieuKho.LayPhieuKho(idDangChon);
+                using var taiLieu = InPhieuKho.TaoTaiLieu(phieu, bllPhieuKho.LayThongTinCuaHang());
+                using var xem = new PrintPreviewDialog
+                {
+                    Document = taiLieu,
+                    Text = taiLieu.DocumentName,
+                    Width = 900,
+                    Height = 750,
+                    StartPosition = FormStartPosition.CenterParent
+                };
                 xem.ShowDialog(this);
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Không thể in phiếu: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
-
-        // Dùng PrintDocument có sẵn của .NET thay vì ReportViewer/RDLC vì chưa kiểm tra được
-        // gói NuGet ReportViewer có tương thích bản .NET đang dùng hay không trong lúc viết bài này.
-        // Cùng 1 hàm vẽ nhưng tiêu đề và dòng hóa đơn liên quan thay đổi theo Loai, nên 1 phiếu in
-        // vẫn đóng vai trò là 2 mẫu (nhập/xuất) chuyển đổi linh động như yêu cầu.
-        private void InPhieu_PrintPage(object? sender, PrintPageEventArgs e)
-        {
-            if (phieuDangIn == null || e.Graphics == null) return;
-            var g = e.Graphics;
-            using var fontTieuDe = new Font("Segoe UI", 16, FontStyle.Bold);
-            using var fontThuong = new Font("Segoe UI", 10);
-            using var fontDam = new Font("Segoe UI", 10, FontStyle.Bold);
-            float x = 60, y = 60;
-            string tenLoaiPhieu = phieuDangIn.Loai == "N" ? "PHIẾU NHẬP KHO" : "PHIẾU XUẤT KHO";
-
-            g.DrawString(thongTinCuaHangDangIn.TenCuaHang, fontDam, Brushes.Black, x, y); y += 22;
-            g.DrawString(thongTinCuaHangDangIn.DiaChi, fontThuong, Brushes.Black, x, y); y += 18;
-            g.DrawString("ĐT: " + thongTinCuaHangDangIn.DienThoai, fontThuong, Brushes.Black, x, y); y += 36;
-
-            g.DrawString(tenLoaiPhieu, fontTieuDe, Brushes.Black, x, y); y += 32;
-            g.DrawString("Mã phiếu: " + phieuDangIn.MaPhieuHienThi, fontThuong, Brushes.Black, x, y); y += 20;
-            g.DrawString("Ngày lập: " + phieuDangIn.Ngay.ToString("dd/MM/yyyy"), fontThuong, Brushes.Black, x, y); y += 20;
-            g.DrawString("Nhân viên thực hiện: " + phieuDangIn.MaNV, fontThuong, Brushes.Black, x, y); y += 20;
-            if (phieuDangIn.Loai == "X")
-            {
-                g.DrawString("Hóa đơn liên quan: " + phieuDangIn.MaHD, fontThuong, Brushes.Black, x, y); y += 20;
-            }
-            g.DrawString("Ghi chú: " + phieuDangIn.GhiChu, fontThuong, Brushes.Black, x, y); y += 30;
-
-            float colMa = x, colTen = x + 90, colDvt = x + 300, colSl = x + 380, colDg = x + 450, colTt = x + 560;
-            g.DrawString("Mã SP", fontDam, Brushes.Black, colMa, y);
-            g.DrawString("Tên sản phẩm", fontDam, Brushes.Black, colTen, y);
-            g.DrawString("ĐVT", fontDam, Brushes.Black, colDvt, y);
-            g.DrawString("SL", fontDam, Brushes.Black, colSl, y);
-            g.DrawString("Đơn giá", fontDam, Brushes.Black, colDg, y);
-            g.DrawString("Thành tiền", fontDam, Brushes.Black, colTt, y);
-            y += 22;
-
-            foreach (var dong in phieuDangIn.ChiTiet)
-            {
-                g.DrawString(dong.MaSP, fontThuong, Brushes.Black, colMa, y);
-                g.DrawString(dong.TenSP, fontThuong, Brushes.Black, colTen, y);
-                g.DrawString(dong.DVTinh, fontThuong, Brushes.Black, colDvt, y);
-                g.DrawString(dong.SoLuong.ToString("N0"), fontThuong, Brushes.Black, colSl, y);
-                g.DrawString(dong.DonGia.ToString("N0"), fontThuong, Brushes.Black, colDg, y);
-                g.DrawString(dong.ThanhTien.ToString("N0"), fontThuong, Brushes.Black, colTt, y);
-                y += 20;
-            }
-
-            y += 10;
-            g.DrawString("Tổng tiền: " + phieuDangIn.TongTien.ToString("N0") + " đồng", fontDam, Brushes.Black, colDg - 50, y);
-            y += 60;
-            g.DrawString("Người lập phiếu", fontDam, Brushes.Black, x + 40, y);
-            g.DrawString("Người giao / nhận hàng", fontDam, Brushes.Black, x + 400, y);
-
-            e.HasMorePages = false;
         }
 
         #region Mã gốc của Huy đã ngừng sử dụng
