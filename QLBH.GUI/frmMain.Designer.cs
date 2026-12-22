@@ -60,7 +60,7 @@
             pnlHeader.Location = new Point(0, 0);
             pnlHeader.Margin = new Padding(2, 3, 2, 3);
             pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(1182, 53);
+            pnlHeader.Size = new Size(1232, 53);
             pnlHeader.TabIndex = 0;
             // 
             // lblNguoiDung
@@ -69,7 +69,7 @@
             lblNguoiDung.AutoSize = true;
             lblNguoiDung.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblNguoiDung.ForeColor = Color.White;
-            lblNguoiDung.Location = new Point(1048, 15);
+            lblNguoiDung.Location = new Point(1098, 15);
             lblNguoiDung.Margin = new Padding(2, 0, 2, 0);
             lblNguoiDung.Name = "lblNguoiDung";
             lblNguoiDung.Size = new Size(116, 23);
@@ -122,7 +122,7 @@
             tblMenu.RowStyles.Add(new RowStyle(SizeType.Absolute, 63F));
             tblMenu.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tblMenu.RowStyles.Add(new RowStyle(SizeType.Absolute, 40F));
-            tblMenu.Size = new Size(149, 760);
+            tblMenu.Size = new Size(149, 860);
             tblMenu.TabIndex = 1;
             // 
             // button1
@@ -303,7 +303,7 @@
             btnDangXuat.Dock = DockStyle.Fill;
             btnDangXuat.FlatStyle = FlatStyle.Popup;
             btnDangXuat.ForeColor = SystemColors.ButtonHighlight;
-            btnDangXuat.Location = new Point(0, 720);
+            btnDangXuat.Location = new Point(0, 820);
             btnDangXuat.Margin = new Padding(0);
             btnDangXuat.Name = "btnDangXuat";
             btnDangXuat.Size = new Size(149, 40);
@@ -322,7 +322,7 @@
             pnlContent.Location = new Point(149, 53);
             pnlContent.Margin = new Padding(2, 3, 2, 3);
             pnlContent.Name = "pnlContent";
-            pnlContent.Size = new Size(1033, 760);
+            pnlContent.Size = new Size(1083, 860);
             pnlContent.TabIndex = 2;
             pnlContent.Paint += pnlContent_Paint;
             // 
@@ -330,7 +330,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1182, 813);
+            ClientSize = new Size(1232, 913);
             Controls.Add(pnlContent);
             Controls.Add(tblMenu);
             Controls.Add(pnlHeader);
@@ -340,7 +340,7 @@
             MaximizeBox = false;
             Name = "frmMain";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Main";
+            Text = "Quản lý bán hàng";
             pnlHeader.ResumeLayout(false);
             pnlHeader.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)picLogo).EndInit();
