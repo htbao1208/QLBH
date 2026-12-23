@@ -7,9 +7,9 @@ namespace QLBH.DAL
 {
     public class DALTaiKhoan : DBConnection
     {
-        public (string TenDangNhap, byte[] MatKhauHash, byte[] Muoi)? LayThongTinDangNhap(string tenDangNhap)
+        public (string TenDangNhap, byte[] MatKhauHash, byte[] Muoi, bool QuanTri)? LayThongTinDangNhap(string tenDangNhap)
         {
-            const string sql = @"SELECT TenDangNhap, MatKhauHash, Muoi
+            const string sql = @"SELECT TenDangNhap, MatKhauHash, Muoi, QuanTri
                                  FROM dbo.TaiKhoan
                                  WHERE TenDangNhap = @TenDangNhap
                                    AND HoatDong = 1
@@ -23,7 +23,8 @@ namespace QLBH.DAL
             if (!reader.Read())
                 return null;
 
-            return (reader.GetString(0), reader.GetFieldValue<byte[]>(1), reader.GetFieldValue<byte[]>(2));
+            return (reader.GetString(0), reader.GetFieldValue<byte[]>(1),
+                    reader.GetFieldValue<byte[]>(2), reader.GetBoolean(3));
         }
 
         public DataTable loadTaiKhoan()

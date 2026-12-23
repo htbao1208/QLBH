@@ -13,7 +13,7 @@ namespace QLBH.BLL
 
         private static readonly byte[] MuoiMacDinh = RandomNumberGenerator.GetBytes(16);
 
-        public string? DangNhap(string tenDangNhap, string matKhau)
+        public (string TenDangNhap, bool QuanTri)? DangNhap(string tenDangNhap, string matKhau)
         {
             tenDangNhap = tenDangNhap.Trim();
             if (tenDangNhap.Length == 0 || tenDangNhap.Length > 40 || string.IsNullOrEmpty(matKhau))
@@ -22,7 +22,7 @@ namespace QLBH.BLL
             var thongTin = dalTaiKhoan.LayThongTinDangNhap(tenDangNhap);
             byte[] maBam = BamBiMat(matKhau, thongTin?.Muoi ?? MuoiMacDinh);
             if (thongTin is { } taiKhoan && CryptographicOperations.FixedTimeEquals(maBam, taiKhoan.MatKhauHash))
-                return taiKhoan.TenDangNhap;
+                return (taiKhoan.TenDangNhap, taiKhoan.QuanTri);
 
             return null;
         }

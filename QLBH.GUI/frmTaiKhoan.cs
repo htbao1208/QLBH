@@ -15,10 +15,54 @@ namespace QLBH.GUI
         private bool daLoad;
         private bool dangCapNhat;
 
+        private readonly string ghiChuGoc;
+
         public frmTaiKhoan()
         {
             InitializeComponent();
+            CauHinhBangTaiKhoan();
+            ghiChuGoc = lblGhiChu.Text;
+            chkQuanTri.CheckedChanged += chkQuanTri_CheckedChanged;
             LamMoiForm();
+            HienThiQuyen();
+        }
+
+        private void CauHinhBangTaiKhoan()
+        {
+            // CellFormatting hiển thị Quyền và Trạng thái bằng chữ, dù dữ liệu gốc là bool.
+            dgvTaiKhoan.AutoGenerateColumns = false;
+            ThemCot("TenDangNhap", "Tên đăng nhập", 23, 120);
+            ThemCot("MaNV", "Mã NV", 13, 80);
+            ThemCot("TenNV", "Tên nhân viên", 24, 110);
+            ThemCot("QuanTri", "Quyền", 15, 85);
+            ThemCot("HoatDong", "Trạng thái", 25, 145);
+        }
+
+        private void ThemCot(string tenCot, string tieuDe, int tyLe, int doRongToiThieu)
+        {
+            dgvTaiKhoan.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = tenCot,
+                DataPropertyName = tenCot,
+                HeaderText = tieuDe,
+                FillWeight = tyLe,
+                MinimumWidth = doRongToiThieu
+            });
+        }
+
+        private void chkQuanTri_CheckedChanged(object? sender, EventArgs e)
+        {
+            HienThiQuyen();
+        }
+
+        private void HienThiQuyen()
+        {
+            string moTa = chkQuanTri.Checked
+                ? "Quản trị viên có toàn quyền trên tất cả phân hệ."
+                : "Nhân viên có toàn quyền trên 6 phân hệ gồm Tổng quan (Dashboard), "
+                  + "Sản phẩm, Loại sản phẩm, Khách hàng, Hóa đơn và Nhập/Xuất SP.";
+
+            lblGhiChu.Text = ghiChuGoc + Environment.NewLine + moTa;
         }
 
         private void btnLoad_Click(object sender, EventArgs e)

@@ -17,6 +17,7 @@ namespace QLBH.GUI
         public frmDangNhap()
         {
             InitializeComponent();
+            btnThoat.Click += (_, _) => Close();
         }
 
         private void label1_Click(object sender, EventArgs e)
@@ -26,10 +27,10 @@ namespace QLBH.GUI
 
         private void btnDangnhap_Click(object? sender, EventArgs e)
         {
-            string? tenDaXacThuc;
+            (string TenDangNhap, bool QuanTri)? ketQua;
             try
             {
-                tenDaXacThuc = bllTaiKhoan.DangNhap(txtTaikhoan.Text, txtMatkhau.Text);
+                ketQua = bllTaiKhoan.DangNhap(txtTaikhoan.Text, txtMatkhau.Text);
             }
             catch (SqlException)
             {
@@ -39,7 +40,7 @@ namespace QLBH.GUI
             }
 
             txtMatkhau.Clear();
-            if (tenDaXacThuc == null)
+            if (ketQua is not { } taiKhoan)
             {
                 MessageBox.Show(this, "Tên đăng nhập hoặc mật khẩu không đúng, hoặc tài khoản chưa thể đăng nhập.",
                     "Đăng nhập", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -47,10 +48,20 @@ namespace QLBH.GUI
                 return;
             }
 
-            using var mainForm = new frmMain(tenDaXacThuc);
+            using var mainForm = new frmMain(taiKhoan.TenDangNhap, taiKhoan.QuanTri);
             Hide();
-            mainForm.ShowDialog();
-            Close();
+            if (mainForm.ShowDialog() != DialogResult.OK)
+            {
+                Close();
+                return;
+            }
+
+            txtTaikhoan.Clear();
+            txtMatkhau.Clear();
+            ckbHienThiMatKhau.Checked = false;
+            Show();
+            Activate();
+            txtTaikhoan.Focus();
         }
 
         private void ckbHienThiMatKhau_CheckedChanged(object sender, EventArgs e)

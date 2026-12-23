@@ -20,11 +20,14 @@ namespace QLBH.GUI
         private bool dangDocLogo;
         private readonly System.Windows.Forms.Timer dongHoLogo = new System.Windows.Forms.Timer { Interval = 15000 };
 
-        public frmMain(string taiKhoan) : this(taiKhoan, new BLLThietLap())
+        private readonly bool laQuanTri;
+
+        public frmMain(string taiKhoan, bool quanTri)
+            : this(taiKhoan, new BLLThietLap(), quanTri)
         {
         }
 
-        internal frmMain(string taiKhoan, BLLThietLap bllThietLap)
+        internal frmMain(string taiKhoan, BLLThietLap bllThietLap, bool quanTri = false)
         {
             InitializeComponent();
             this.bllThietLap = bllThietLap;
@@ -38,10 +41,48 @@ namespace QLBH.GUI
             };
             lblNguoiDung.Text = "Xin chào: " + taiKhoan;
 
+            laQuanTri = quanTri;
+            PhanQuyenMenu();
             Shown += btnDashboard_Click;
         }
 
         private Form? formDangMo;
+
+        private void PhanQuyenMenu()
+        {
+            if (laQuanTri) return;
+
+            btnNhanVien.Enabled = false;
+            btnTaiKhoan.Enabled = false;
+            btnThietLap.Enabled = false;
+
+            // Nút bị khóa không nhận Click nên kiểm tra vị trí chuột trên bảng menu.
+            tblMenu.MouseClick += tblMenu_MouseClick;
+        }
+
+        private bool KiemTraQuyenQuanTri(string phanHe)
+        {
+            if (laQuanTri) return true;
+
+            MessageBox.Show(this, $"Bạn không có quyền truy cập phân hệ {phanHe}.",
+                "Phân quyền", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return false;
+        }
+
+        private void tblMenu_MouseClick(object? sender, MouseEventArgs e)
+        {
+            if (e.Button != MouseButtons.Left) return;
+
+            foreach (Button nut in new[] { btnNhanVien, btnTaiKhoan, btnThietLap })
+            {
+                if (!nut.Enabled && nut.Bounds.Contains(e.Location))
+                {
+                    KiemTraQuyenQuanTri(nut.Text);
+                    return;
+                }
+            }
+        }
+
         private bool ChoPhepRoiThietLap()
         {
             return formDangMo is not frmThietLap { IsDisposed: false } thietLap
@@ -50,8 +91,13 @@ namespace QLBH.GUI
 
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
-            if (e.CloseReason == CloseReason.UserClosing && !e.Cancel && !ChoPhepRoiThietLap())
+            bool dangXuat = DialogResult == DialogResult.OK;
+            if (!e.Cancel && (dangXuat || e.CloseReason == CloseReason.UserClosing)
+                && !ChoPhepRoiThietLap())
+            {
                 e.Cancel = true;
+            }
+
             base.OnFormClosing(e);
         }
 
@@ -78,7 +124,7 @@ namespace QLBH.GUI
             formCon.Show();
         }
 
-        // Bản của Huy dùng nút riêng. Nhánh Thoa đã có btnNhapXuat.
+        // 
         // private void btnPhieuKho_Click(object sender, EventArgs e)
         // {
         //     MoFormCon(new frmPhieuKho());
@@ -93,18 +139,19 @@ namespace QLBH.GUI
 
         private void btnNhanVien_Click(object? sender, EventArgs e)
         {
+            if (!KiemTraQuyenQuanTri(btnNhanVien.Text)) return;
             MoFormCon(() => new frmNhanVien());
         }
 
         private void btnTaiKhoan_Click(object? sender, EventArgs e)
         {
-            /*using var form = new frmTaiKhoan();
-            form.ShowDialog(this);*/
+            if (!KiemTraQuyenQuanTri(btnTaiKhoan.Text)) return;
             MoFormCon(() => new frmTaiKhoan());
         }
 
         private void btnThietLap_Click(object? sender, EventArgs e)
         {
+            if (!KiemTraQuyenQuanTri(btnThietLap.Text)) return;
             if (formDangMo is frmThietLap { IsDisposed: false })
                 return;
 
@@ -203,12 +250,13 @@ namespace QLBH.GUI
 
         private void btnDangXuat_Click(object sender, EventArgs e)
         {
-            DialogResult ketQua = MessageBox.Show("Bạn có chắc chắn muốn đăng xuất không?", "Xác nhận đăng xuất", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-            if (ketQua != DialogResult.Yes || !ChoPhepRoiThietLap())
-            {
-                return;
-            }
-            Application.Exit();
+            DialogResult ketQua = MessageBox.Show(this,
+                "Bạn có chắc chắn muốn đăng xuất không?",
+                "Xác nhận đăng xuất", MessageBoxButtons.OKCancel,
+                MessageBoxIcon.Question);
+
+            if (ketQua == DialogResult.OK)
+                DialogResult = DialogResult.OK;
         }
 
         private void label1_Click(object sender, EventArgs e)
