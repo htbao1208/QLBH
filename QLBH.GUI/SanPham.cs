@@ -1,6 +1,7 @@
 using QLBH.BLL;
 using QLBH.DTO;
 using System.Data;
+using System.Drawing;
 
 namespace QLBH.GUI
 {
@@ -9,7 +10,11 @@ namespace QLBH.GUI
         public frmSanPham()
         {
             InitializeComponent();
+
+            dgvSanPham.CellFormatting += dgvSanPham_CellFormatting;
         }
+        private readonly BLLThietLap bllThietLap = new BLLThietLap();
+        private int nguongCanhBao;
 
         private void btnLSNhapXuat_Click(object? sender, EventArgs e)
         {
@@ -150,9 +155,11 @@ namespace QLBH.GUI
                 MessageBox.Show("Lỗi: " + ex.Message);
             }
         }
-
+        
         private void GanDuLieuSanPham(DataTable danhSach)
         {
+            nguongCanhBao = bllThietLap.LayThietLap().CanhBaoTon;
+
             dgvSanPham.DataSource = danhSach;
             dgvSanPham.Columns["MaLoai"]!.Visible = false;
             dgvSanPham.Columns["TenLoai"]!.HeaderText = "Mã loại";
@@ -163,6 +170,8 @@ namespace QLBH.GUI
             cotSoLuongTon.DefaultCellStyle.NullValue = "—";
             cotSoLuongTon.MinimumWidth = 110;
             cotSoLuongTon.SortMode = DataGridViewColumnSortMode.NotSortable;
+
+            dgvSanPham.Invalidate();
         }
 
         private void btnLoad_Click(object sender, EventArgs e)
@@ -175,11 +184,7 @@ namespace QLBH.GUI
         private void dgvSanPham_CellClick_1(object sender, DataGridViewCellEventArgs e)
         {
 
-            /*txtMaSP.Text = dgvSanPham.CurrentRow.Cells[0].Value.ToString();
-            txtTenSP.Text = dgvSanPham.CurrentRow.Cells[1].Value.ToString();
-            txtDVTinh.Text = dgvSanPham.CurrentRow.Cells["DVTinh"].Value.ToString();
-            nudDonGia.Text = dgvSanPham.CurrentRow.Cells["DonGia"].Value.ToString();
-            cboMaLoaiSP.SelectedValue = dgvSanPham.CurrentRow.Cells["MaLoai"].Value.ToString();*/
+
             if (e.RowIndex < 0)
             {
                 return;
@@ -343,6 +348,24 @@ namespace QLBH.GUI
         private void label1_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void dgvSanPham_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0 || !dgvSanPham.Columns.Contains("SoLuongTon"))
+            {
+                return;
+            }
+            object? giaTriTon = dgvSanPham.Rows[e.RowIndex].Cells["SoLuongTon"].Value;
+            if (!int.TryParse(Convert.ToString(giaTriTon), out int soLuongTon))
+                return;
+            if (soLuongTon <= nguongCanhBao)
+            {
+                e.CellStyle.BackColor = Color.MistyRose;
+                e.CellStyle.ForeColor = Color.DarkRed;
+                e.CellStyle.SelectionBackColor = Color.Firebrick;
+                e.CellStyle.SelectionForeColor = Color.White;
+            }
         }
     }
 }
